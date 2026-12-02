@@ -1,0 +1,18 @@
+{
+  "counts": [
+    17293,
+    3654361,
+    11275263,
+    17895
+  ],
+  "effective_pixels": 14964812,
+  "weights": [
+    1.0348117735499913,
+    0.25,
+    0.25,
+    1.0
+  ],
+  "num_classes": 4,
+  "ignore_index": 255,
+  "source": "training_split_only"
+}

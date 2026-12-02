@@ -1,0 +1,28 @@
+{
+  "source": "D4 frozen split CSVs + mask FITS decoded via src.data.mask_decoder.decode_mask (ignore=255, classes 0-3). Also cross-checked against dataset/metadata/split_summary.json and D9.1 class_weights_provenance.",
+  "splits": {
+    "train": {
+      "n_samples": 2015,
+      "effective_pixels_excl_ignore_decoded": 14969069,
+      "ignore_pixels_decoded": 72226171,
+      "class_counts_decoded_excl_ignore": {"0": 17296, "1": 3654839, "2": 11278941, "3": 17993},
+      "class_fractions_decoded": {"0": 0.001155449, "1": 0.244159476, "2": 0.753483, "3": 0.001202012},
+      "d9_1_provenance_effective_pixels": 14964812,
+      "d9_1_provenance_counts": {"0": 17293, "1": 3654361, "2": 11275263, "3": 17895},
+      "note": "Small difference between decoded-mask counts and D9.1 provenance is expected: D9.1 compute_training_class_weights uses valid_mask & (target!=ignore_index) from dataloader/preprocessing; decoded-only count excludes ignore but not image-invalid pixels. D9.1 provenance is the training-effective count used by loss weighting."
+    },
+    "val": {
+      "n_samples": 432,
+      "effective_pixels_excl_ignore_decoded": 3401518,
+      "ignore_pixels_decoded": 15273074,
+      "class_counts_decoded_excl_ignore": {"0": 3611, "1": 813013, "2": 2581469, "3": 3425},
+      "class_fractions_decoded": {"0": 0.001061585, "1": 0.239014764, "2": 0.758917076, "3": 0.001006903}
+    },
+    "test": {
+      "n_samples": 432,
+      "note": "Not recomputed by D13.1 audit script to avoid unnecessary test-set inspection; split_summary.json reports core 3679, bar 707315, arms 2571447, star 3650, effective 3286091."
+    }
+  },
+  "class_names": {"0": "Galaxy center or core", "1": "Galaxy bar", "2": "Galaxy arms", "3": "Star"},
+  "imbalance_observation": "Arms dominate (~75%); bar ~24%; core/star ~0.1% each. Bar is rare relative to arms and heavily confused with arms in D10."
+}

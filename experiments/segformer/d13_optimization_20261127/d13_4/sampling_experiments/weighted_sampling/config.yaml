@@ -1,0 +1,30 @@
+# D13.4 Sampling Experiment - Weighted Sampling
+# Probability-weighted selection from training pool
+loss_type: "ce_dice"
+num_classes: 4
+ignore_index: 255
+ce_weight: 1.0
+dice_weight: 1.0
+dice_smooth: 1e-6
+class_weights: [1.0348117735499913, 0.25, 0.25, 1.0]
+dice_present_only: true
+all_invalid_loss: "error"
+
+# Sampling
+sampling:
+  enable: true
+  strategy: "weighted"
+  bar_prob: 0.3  # Probability of selecting an image with bar
+  core_prob: 0.7  # Probability of selecting an image with core (but not bar)
+
+# Training hyperparameters
+seed: 42
+batch_size: 2
+learning_rate: 6e-5
+weight_decay: 0.01
+epochs: 5
+gradient_clip: 1.0
+amp: false
+
+# Data
+input_strategy: "five_channel_adapter"

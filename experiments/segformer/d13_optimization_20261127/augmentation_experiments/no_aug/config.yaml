@@ -1,0 +1,29 @@
+# D13.3 Augmentation Experiment - No Augmentation
+# Reference experiment: baseline without augmentation
+loss_type: "ce_dice"
+num_classes: 4
+ignore_index: 255
+ce_weight: 1.0
+dice_weight: 1.0
+dice_smooth: 1e-6
+class_weights: [1.0348117735499913, 0.25, 0.25, 1.0]
+dice_present_only: true
+all_invalid_loss: "error"
+
+# Training hyperparameters
+seed: 42
+batch_size: 2
+learning_rate: 6e-5
+weight_decay: 0.01
+epochs: 5
+gradient_clip: 1.0
+amp: false
+
+# Augmentation
+input_strategy: "five_channel_adapter"
+augmentation:
+  enable: false
+  horizontal_flip: false
+  vertical_flip: false
+  random_rotate90: false
+  photometric_jitter: false

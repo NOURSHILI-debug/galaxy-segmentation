@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "d10_sha256": "dbb7794e53114a7fc73db3d44bb1e3b5ffe61693f30c2137c4a5b6134ebd8221",
+  "figures": [
+    "d10_per_class_dice.png",
+    "d10_precision_recall.png",
+    "experiment_config_comparison.png",
+    "validation_macro_dice.png",
+    "validation_macro_iou.png",
+    "validation_test_overview.png"
+  ]
+}

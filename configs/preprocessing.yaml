@@ -1,0 +1,59 @@
+# ============================================================
+# D3 astronomy-aware preprocessing configuration (active profile)
+# ============================================================
+# This file is the exact serialised form of a PreprocessingConfig and can be
+# loaded with:
+#
+#   import yaml
+#   from src.preprocessing.pipeline import PreprocessingConfig
+#   config = PreprocessingConfig.from_dict(yaml.safe_load(open(path)))
+#
+# The active profile below is E0 (percentile normalisation only).
+# The Python API is authoritative:
+#   to_dict / from_dict / to_json / from_json / digest
+#
+# Fixed order (cannot be reordered):
+#   background -> asinh -> normalize -> contrast
+# null disables an operation. All steps are deterministic, per-image,
+# and never read masks. No dataset-wide parameters are fitted.
+
+operation_order: [background, asinh, normalize, contrast]
+invalid_fill: 0.0
+
+background: null
+asinh: null
+normalize:
+  lower_percentile: 0.5
+  upper_percentile: 99.5
+contrast: null
+
+# ------------------------------------------------------------
+# Experiment variants (documentation only; copy the desired
+# block into the active section above to run it)
+# ------------------------------------------------------------
+#
+# E1 (background + normalisation):
+#   background:
+#     method: grid_sigma_clipped_median   # or grid_median
+#     grid_size: 4
+#     n_sigma: 3.0
+#     max_iterations: 5
+#     min_pixels_per_cell: 10
+#
+# E2 (signed asinh + normalisation):
+#   asinh:
+#     softening: 1.0
+#     # `softening` is in raw flux units; a five-element list sets
+#     # independent per-band values, e.g. [0.1, 0.2, 0.5, 1.0, 2.0].
+#     # No single value is assumed optimal for all five bands.
+#
+# E3 (normalisation + CLAHE):
+#   contrast:
+#     clip_limit: 2.0
+#     tile_grid_size: [8, 8]
+#   # Requires opencv-python (not installed). No substitute algorithm is
+#   # used; enabling this without OpenCV raises a clear PreprocessingError.
+#
+# E4 (background + asinh + normalisation; contrast optional):
+#   Enable the E1 and E2 blocks above together. The order is fixed and
+#   recorded in the output config and digest.

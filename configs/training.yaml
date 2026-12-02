@@ -1,0 +1,85 @@
+# D8 training configuration (controlled pilot; not tuned, not full training)
+# Input strategy resolved for pilot: Option B - five-channel adapter.
+# Rationale: dataset exposes 5 documented positional bands (g,r,i,z,y);
+# band identity is not FITS-header-verified (band_order_header_verified=false).
+# Discarding 2 bands without spectral/task evidence is arbitrary; preserving all
+# 5 via an explicit learned 1x1 5->3 projection avoids information loss while
+# keeping pretrained MiT-B0 backbone unchanged. This is an engineering adaptation,
+# not a claim of physical band optimality.
+
+seed: 42
+augmentation: no_aug
+epochs: 2
+batch_size: 2
+eval_batch_size: 2
+lr: 6.0e-5
+weight_decay: 0.01
+grad_clip_norm: 1.0
+amp: false
+patience: 2
+min_delta: 0.0
+log_interval: 5
+device: auto  # resolved at runtime; cpu/cuda explicitly supported
+checkpoint_dir: experiments/segformer/d8_pilot_5ch_adapter_20260523/checkpoints
+
+model:
+  name: segformer_b0
+  encoder_checkpoint: nvidia/mit-b0
+  pretrained: true
+  num_classes: 4
+  ignore_index: 255
+  input_strategy: five_channel_adapter
+  band_indices: null  # all 5 bands preserved in documented order
+  adapter_spec:
+    type: FiveToThreeConvAdapter
+    in_channels: 5
+    out_channels: 3
+    kernel_size: 1
+    bias: true
+    init: kaiming_uniform_weight_uniform_bias
+    trainable: true
+  documented_band_order: [g, r, i, z, y]
+  band_order_header_verified: false
+
+optimizer:
+  name: adamw
+
+scheduler:
+  name: reduce_on_plateau
+  mode: max
+  factor: 0.5
+  patience: 2
+  min_lr: 1.0e-7
+
+loss:
+  num_classes: 4
+  ignore_index: 255
+  ce_weight: 1.0
+  dice_weight: 1.0
+  dice_smooth: 1.0e-6
+  class_weights: null  # compute from training split only when enabled
+  present_only: true
+  all_invalid_loss: error
+
+metrics:
+  num_classes: 4
+  ignore_index: 255
+  absent_class_policy: exclude
+  class_names:
+    - Galaxy center or core
+    - Galaxy bar
+    - Galaxy arms
+    - Star
+
+reproducibility:
+  deterministic: false
+  benchmark: false
+
+data:
+  dataset_config: configs/dataset.yaml
+  splits:
+    train: dataset/metadata/train.csv
+    val: dataset/metadata/val.csv
+    test: dataset/metadata/test.csv
+  num_workers: 0
+  pin_memory: false

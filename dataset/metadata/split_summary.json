@@ -1,0 +1,405 @@
+{
+  "class_diagnostics": {
+    "available": true,
+    "level": "original_sample",
+    "limitation": "Diagnostics are sample-level class presence and mask pixel totals from the verified mask audit. Splits balance presence signatures, not individual pixel counts, so severe pixel-level imbalance persists. Raw value 0 is ignore and is excluded. No pixel-level class balance is claimed, and rare classes may be absent from a split by chance or because too few samples contain them.",
+    "source_status": {
+      "audit_mask_record_count": 2908,
+      "available": true,
+      "ignored_unmatched_audit_ids": [
+        "1-120100",
+        "1-161331",
+        "1-161621",
+        "1-161739",
+        "1-161887",
+        "1-161897",
+        "1-162141",
+        "1-162150",
+        "1-162262",
+        "1-162269",
+        "1-16261",
+        "1-169815",
+        "1-170987",
+        "1-171187",
+        "1-171253",
+        "1-171478",
+        "1-172724",
+        "1-172948",
+        "1-172986",
+        "1-173478",
+        "1-173507",
+        "1-173641",
+        "1-173958",
+        "1-17413",
+        "1-174947",
+        "1-175169",
+        "1-175184",
+        "1-175228",
+        "1-175838"
+      ],
+      "manifest_sample_count": 2879,
+      "matched_audit_record_count": 2879,
+      "raw_value_semantics": {
+        "1": "Galaxy center or core",
+        "2": "Galaxy bar",
+        "3": "Galaxy arms",
+        "4": "Star"
+      },
+      "raw_zero_policy": "ignore; never used as a trainable class or presence bit",
+      "source": "dataset/metadata/mask_audit.json",
+      "validated_against_manifest": true
+    },
+    "splits": {
+      "test": {
+        "class_presence_signature_counts": {
+          "1": 4,
+          "1,2": 7,
+          "1,2,3": 128,
+          "1,2,3,4": 225,
+          "1,2,4": 14,
+          "1,3": 16,
+          "1,3,4": 23,
+          "1,4": 15
+        },
+        "classes": {
+          "1": {
+            "name": "Galaxy center or core",
+            "pixel_count": 3679,
+            "sample_presence_count": 432,
+            "sample_presence_fraction": 1.0
+          },
+          "2": {
+            "name": "Galaxy bar",
+            "pixel_count": 707315,
+            "sample_presence_count": 374,
+            "sample_presence_fraction": 0.8657407407407407
+          },
+          "3": {
+            "name": "Galaxy arms",
+            "pixel_count": 2571447,
+            "sample_presence_count": 392,
+            "sample_presence_fraction": 0.9074074074074074
+          },
+          "4": {
+            "name": "Star",
+            "pixel_count": 3650,
+            "sample_presence_count": 277,
+            "sample_presence_fraction": 0.6412037037037037
+          }
+        },
+        "row_count": 432
+      },
+      "train": {
+        "class_presence_signature_counts": {
+          "1": 20,
+          "1,2": 30,
+          "1,2,3": 598,
+          "1,2,3,4": 1046,
+          "1,2,4": 68,
+          "1,3": 75,
+          "1,3,4": 105,
+          "1,4": 68,
+          "2": 1,
+          "2,3": 1,
+          "2,3,4": 2,
+          "3,4": 1
+        },
+        "classes": {
+          "1": {
+            "name": "Galaxy center or core",
+            "pixel_count": 17296,
+            "sample_presence_count": 2010,
+            "sample_presence_fraction": 0.9975186104218362
+          },
+          "2": {
+            "name": "Galaxy bar",
+            "pixel_count": 3654839,
+            "sample_presence_count": 1746,
+            "sample_presence_fraction": 0.8665012406947891
+          },
+          "3": {
+            "name": "Galaxy arms",
+            "pixel_count": 11278941,
+            "sample_presence_count": 1828,
+            "sample_presence_fraction": 0.9071960297766749
+          },
+          "4": {
+            "name": "Star",
+            "pixel_count": 17993,
+            "sample_presence_count": 1290,
+            "sample_presence_fraction": 0.6401985111662531
+          }
+        },
+        "row_count": 2015
+      },
+      "val": {
+        "class_presence_signature_counts": {
+          "1": 4,
+          "1,2": 6,
+          "1,2,3": 128,
+          "1,2,3,4": 225,
+          "1,2,4": 15,
+          "1,3": 16,
+          "1,3,4": 23,
+          "1,4": 14,
+          "2,3,4": 1
+        },
+        "classes": {
+          "1": {
+            "name": "Galaxy center or core",
+            "pixel_count": 3611,
+            "sample_presence_count": 431,
+            "sample_presence_fraction": 0.9976851851851852
+          },
+          "2": {
+            "name": "Galaxy bar",
+            "pixel_count": 813013,
+            "sample_presence_count": 375,
+            "sample_presence_fraction": 0.8680555555555556
+          },
+          "3": {
+            "name": "Galaxy arms",
+            "pixel_count": 2581469,
+            "sample_presence_count": 393,
+            "sample_presence_fraction": 0.9097222222222222
+          },
+          "4": {
+            "name": "Star",
+            "pixel_count": 3425,
+            "sample_presence_count": 278,
+            "sample_presence_fraction": 0.6435185185185185
+          }
+        },
+        "row_count": 432
+      }
+    },
+    "totals": {
+      "raw_values": {
+        "1": {
+          "name": "Galaxy center or core",
+          "pixel_count": 24586,
+          "sample_presence_count": 2873
+        },
+        "2": {
+          "name": "Galaxy bar",
+          "pixel_count": 5175167,
+          "sample_presence_count": 2495
+        },
+        "3": {
+          "name": "Galaxy arms",
+          "pixel_count": 16431857,
+          "sample_presence_count": 2613
+        },
+        "4": {
+          "name": "Star",
+          "pixel_count": 25068,
+          "sample_presence_count": 1845
+        }
+      },
+      "sample_count": 2879
+    }
+  },
+  "configuration": {
+    "class_aware": true,
+    "method": "class_presence_signature_stratification",
+    "method_rationale": "Samples are grouped by the set of raw trainable mask classes actually present, verified from the mask audit. Rare signature groups are allocated first and every group is apportioned across splits using remaining-capacity largest-remainder rounding; within-group order is sha256('<seed>:<sample_id>'). This targets sample-level class presence without splitting pixels or patches and guarantees exact split sizes.",
+    "pixel_or_patch_level_splitting": false,
+    "ratios": {
+      "test": 0.15,
+      "train": 0.7,
+      "val": 0.15
+    },
+    "rounding_policy": "floor each requested count, then assign the remaining samples one each in descending fractional-part order; ties break train, val, test",
+    "seed": 42,
+    "split_level": "original_sample"
+  },
+  "input": {
+    "manifest_columns": [
+      "sample_id",
+      "image_path",
+      "mask_path",
+      "height",
+      "width"
+    ],
+    "manifest_path": "dataset/metadata/manifest.csv",
+    "manifest_row_count": 2879
+  },
+  "integrity": {
+    "blocking_failures": [],
+    "checks": {
+      "all_referenced_files_exist": {
+        "details": {
+          "missing_files": []
+        },
+        "passed": true,
+        "severity": "blocking"
+      },
+      "complete_manifest_coverage": {
+        "details": {
+          "missing_sample_ids": [],
+          "unknown_sample_ids": []
+        },
+        "passed": true,
+        "severity": "blocking"
+      },
+      "deterministic_ordering": {
+        "details": {
+          "unsorted_splits": []
+        },
+        "passed": true,
+        "severity": "blocking"
+      },
+      "manifest_ids_unique": {
+        "details": {
+          "duplicate_sample_ids": []
+        },
+        "passed": true,
+        "severity": "blocking"
+      },
+      "manifest_non_empty": {
+        "details": {
+          "manifest_row_count": 2879
+        },
+        "passed": true,
+        "severity": "blocking"
+      },
+      "no_duplicate_paths_within_split": {
+        "details": {
+          "duplicate_image_paths": {
+            "test": [],
+            "train": [],
+            "val": []
+          },
+          "duplicate_mask_paths": {
+            "test": [],
+            "train": [],
+            "val": []
+          }
+        },
+        "passed": true,
+        "severity": "blocking"
+      },
+      "no_shared_paths_across_splits": {
+        "details": {
+          "shared_image_paths": [],
+          "shared_mask_paths": [],
+          "shared_path_count": 0
+        },
+        "passed": true,
+        "severity": "blocking"
+      },
+      "no_split_overlap": {
+        "details": {
+          "overlaps": {
+            "train__test": [],
+            "train__val": [],
+            "val__test": []
+          }
+        },
+        "passed": true,
+        "severity": "blocking"
+      },
+      "relative_posix_paths": {
+        "details": {
+          "absolute_paths": [],
+          "non_posix_paths": []
+        },
+        "passed": true,
+        "severity": "blocking"
+      },
+      "rows_preserved": {
+        "details": {
+          "changed_rows": []
+        },
+        "passed": true,
+        "severity": "blocking"
+      },
+      "split_ids_unique": {
+        "details": {
+          "duplicates_by_split": {
+            "test": [],
+            "train": [],
+            "val": []
+          }
+        },
+        "passed": true,
+        "severity": "blocking"
+      },
+      "split_sizes_match_ratios": {
+        "details": {
+          "actual_counts": {
+            "test": 432,
+            "train": 2015,
+            "val": 432
+          },
+          "expected_counts": {
+            "test": 432,
+            "train": 2015,
+            "val": 432
+          },
+          "manifest_row_count": 2879
+        },
+        "passed": true,
+        "severity": "blocking"
+      }
+    },
+    "expected_split_sizes": {
+      "test": 432,
+      "train": 2015,
+      "val": 432
+    },
+    "missing_sample_ids": [],
+    "overlaps": {
+      "train__test": [],
+      "train__val": [],
+      "val__test": []
+    },
+    "split_sizes": {
+      "test": 432,
+      "train": 2015,
+      "val": 432
+    },
+    "status": "ok",
+    "unknown_sample_ids": []
+  },
+  "schema_version": "d4.1",
+  "size_check": {
+    "actual_counts": {
+      "test": 432,
+      "train": 2015,
+      "val": 432
+    },
+    "counts_sum_to_manifest": true,
+    "expected_counts": {
+      "test": 432,
+      "train": 2015,
+      "val": 432
+    },
+    "requested_ratios": {
+      "test": 0.15,
+      "train": 0.7,
+      "val": 0.15
+    }
+  },
+  "splits": {
+    "test": {
+      "percentage": 15.00521,
+      "row_count": 432,
+      "sample_id_count": 432
+    },
+    "train": {
+      "percentage": 69.98958,
+      "row_count": 2015,
+      "sample_id_count": 2015
+    },
+    "val": {
+      "percentage": 15.00521,
+      "row_count": 432,
+      "sample_id_count": 432
+    }
+  },
+  "validation": {
+    "blocking_failures": [],
+    "status": "ok"
+  }
+}

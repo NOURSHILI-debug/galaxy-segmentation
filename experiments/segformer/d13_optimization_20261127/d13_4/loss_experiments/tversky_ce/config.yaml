@@ -1,0 +1,29 @@
+# D13.4 Loss Experiment - Tversky + CE
+# Multiclass Tversky loss + weighted CE
+# Tversky coefficients: alpha=0.3 (FP), beta=0.7 (FN) - penalizes FN more to improve bar recall
+loss_type: "tversky_ce"
+num_classes: 4
+ignore_index: 255
+ce_weight: 1.0
+dice_weight: 0.0  # Dice not used; Tversky replaces Dice as complement to CE
+tversky_alpha: 0.3
+tversky_beta: 0.7
+class_weights: null  # CE receives class_weights; Tversky has no class weighting
+all_invalid_loss: "error"
+tversky_weight: 1.0  # fixed coefficient for Tversky term
+
+# Training hyperparameters (fixed across all experiments)
+seed: 42
+batch_size: 2
+learning_rate: 6e-5
+weight_decay: 0.01
+epochs: 5
+gradient_clip: 1.0
+amp: false
+
+# Data
+input_strategy: "five_channel_adapter"
+split: "train"
+val_split: "val"
+preprocessing: "D3 E0"
+target_preprocessing: "replace_255_with_0_for_focal_tversky"

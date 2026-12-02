@@ -1,0 +1,103 @@
+{
+  "validation_comparisons": {
+    "D8_to_D9A": {
+      "metric": "val_macro_dice",
+      "old": 0.3908609148608032,
+      "new": 0.5649722507416358,
+      "abs_delta": 0.1741113358808326,
+      "rel_pct": 44.54559902538187,
+      "comparable": "intent_comparable_with_resume_caveat"
+    },
+    "D9A_to_D9.1": {
+      "metric": "val_macro_dice",
+      "old": 0.5649722507416358,
+      "new": 0.5872183223848647,
+      "abs_delta": 0.022246071643228893,
+      "rel_pct": 3.937551200793774,
+      "comparable": "same_intent_different_execution_integrity"
+    },
+    "D8_to_D9.1": {
+      "metric": "val_macro_dice",
+      "old": 0.3908609148608032,
+      "new": 0.5872183223848647,
+      "abs_delta": 0.1963574075240615,
+      "rel_pct": 50.23715599550035,
+      "comparable": "comparable_controlled_pilot_configs"
+    }
+  },
+  "validation_to_test": {
+    "D9.1_val_to_D10_test": {
+      "val_macro_dice": 0.5872183223848647,
+      "test_macro_dice": 0.6063342833945118,
+      "abs_delta": 0.019115961009647076,
+      "rel_pct": 3.2553413749100315,
+      "interpretation": "small positive gap (test>val) within plausible split variance; not proof of generalization"
+    }
+  },
+  "per_class_test": {
+    "Galaxy center or core": {
+      "index": 0,
+      "support": 3679,
+      "predicted_support": 3893,
+      "tp": 1941,
+      "fp": 1952,
+      "fn": 1738,
+      "tn": 3278056,
+      "precision": 0.49858720780888777,
+      "recall": 0.5275890187550965,
+      "f1": 0.5126782884310618,
+      "iou": 0.34469898774640384,
+      "dice": 0.5126782884310618,
+      "present_in_ground_truth": true
+    },
+    "Galaxy bar": {
+      "index": 1,
+      "support": 706693,
+      "predicted_support": 261214,
+      "tp": 208898,
+      "fp": 52316,
+      "fn": 497795,
+      "tn": 2524678,
+      "precision": 0.799719769997014,
+      "recall": 0.29559936209924254,
+      "f1": 0.43164890841785425,
+      "iou": 0.27522466795518896,
+      "dice": 0.4316489084178542,
+      "present_in_ground_truth": true
+    },
+    "Galaxy arms": {
+      "index": 2,
+      "support": 2569669,
+      "predicted_support": 3011436,
+      "tp": 2515919,
+      "fp": 495517,
+      "fn": 53750,
+      "tn": 218501,
+      "precision": 0.835454912540064,
+      "recall": 0.9790829091217584,
+      "f1": 0.9015845428459061,
+      "iou": 0.8208046754748325,
+      "dice": 0.901584542845906,
+      "present_in_ground_truth": true
+    },
+    "Star": {
+      "index": 3,
+      "support": 3646,
+      "predicted_support": 7144,
+      "tp": 3126,
+      "fp": 4018,
+      "fn": 520,
+      "tn": 3276023,
+      "precision": 0.4375699888017917,
+      "recall": 0.857377948436643,
+      "f1": 0.5794253938832251,
+      "iou": 0.4078810020876827,
+      "dice": 0.5794253938832252,
+      "present_in_ground_truth": true
+    }
+  },
+  "notes": [
+    "Do not claim statistical significance from single-run experiments.",
+    "D9A improvement is suggestive but confounded by resume nondeterminism; D9.1 provides cleaner confirmation."
+  ]
+}

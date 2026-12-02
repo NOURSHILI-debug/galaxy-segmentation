@@ -1,0 +1,77 @@
+{
+  "experiment": "d9_expA_weighted_ce",
+  "smoke": true,
+  "purpose": "D9 Experiment A: enable training-only class weights in CE+Dice loss; controlled pilot, not final model.",
+  "input_strategy": "five_channel_adapter",
+  "adapter_spec": {
+    "type": "FiveToThreeConvAdapter",
+    "in_channels": 5,
+    "out_channels": 3,
+    "kernel_size": 1,
+    "bias": true,
+    "init": "kaiming_uniform_weight_uniform_bias",
+    "trainable": true
+  },
+  "split_references": {
+    "train": "dataset/metadata/train.csv",
+    "val": "dataset/metadata/val.csv",
+    "test": "dataset/metadata/test.csv"
+  },
+  "test_split_accessed": false,
+  "seed": 42,
+  "epochs": 1,
+  "batch_size": 2,
+  "optimizer": {
+    "name": "adamw"
+  },
+  "lr": 6e-05,
+  "weight_decay": 0.01,
+  "grad_clip_norm": 1.0,
+  "amp": false,
+  "loss": {
+    "num_classes": 4,
+    "ignore_index": 255,
+    "ce_weight": 1.0,
+    "dice_weight": 1.0,
+    "dice_smooth": 1e-06,
+    "class_weights": [
+      1.0348117735499913,
+      0.25,
+      0.25,
+      1.0
+    ],
+    "present_only": true,
+    "all_invalid_loss": "error"
+  },
+  "class_weights_provenance": {
+    "counts": [
+      17293,
+      3654361,
+      11275263,
+      17895
+    ],
+    "effective_pixels": 14964812,
+    "weights": [
+      1.0348117735499913,
+      0.25,
+      0.25,
+      1.0
+    ],
+    "num_classes": 4,
+    "ignore_index": 255,
+    "source": "training_split_only"
+  },
+  "class_weights_enabled": true,
+  "git": {
+    "branch": "main",
+    "head": "e7a759d96c6bc50673d1953e11339da8cdc22a7e"
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "torch": "2.14.1+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_mem_gb": 4.0
+  }
+}

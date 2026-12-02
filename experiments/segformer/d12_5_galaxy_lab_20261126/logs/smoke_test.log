@@ -1,0 +1,9 @@
+validate 200
+valid=true filename=synth.fits n_bands=5 dims=[208,208] valid_pixels=43264
+analyze 200
+id=7f19d70515ce status=completed dims=[208,208] runtime=0.09703445434570312
+outputs=['prediction_npy','class_probabilities_npy','predicted_mask.png','original_display.png','overlay.png','four_panel.png','metadata.json','class_statistics_csv']
+stats_rows=4
+mask_png 200 748
+meta_json 200
+csv 200

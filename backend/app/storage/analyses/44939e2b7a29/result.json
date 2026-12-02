@@ -1,0 +1,141 @@
+{
+  "input_filename": "imagedata_1-1548.fits",
+  "input_path": "C:\\Users\\souro\\Desktop\\galaxy-segmentation\\backend\\app\\storage\\analyses\\44939e2b7a29\\imagedata_1-1548.fits",
+  "sample_id": "1-1548",
+  "input_dimensions": [
+    208,
+    208
+  ],
+  "n_bands": 5,
+  "band_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "band_names": [
+    "g",
+    "r",
+    "i",
+    "z",
+    "y"
+  ],
+  "checkpoint_path": "C:\\Users\\souro\\Desktop\\galaxy-segmentation\\experiments\\segformer\\d9_expA_confirmation_20261124\\full\\checkpoints\\best.pt",
+  "checkpoint_epoch": 5,
+  "checkpoint_best_val_macro_dice": 0.5872183223848647,
+  "model_architecture": "segformer_b0",
+  "encoder_checkpoint": "nvidia/mit-b0",
+  "input_strategy": "five_channel_adapter",
+  "adapter_spec": {
+    "type": "FiveToThreeConvAdapter",
+    "in_channels": 5,
+    "out_channels": 3,
+    "kernel_size": 1,
+    "bias": true,
+    "init": "kaiming_uniform_weight_uniform_bias",
+    "trainable": true
+  },
+  "num_classes": 4,
+  "class_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "class_names": [
+    "Galaxy center or core",
+    "Galaxy bar",
+    "Galaxy arms",
+    "Star"
+  ],
+  "ignore_index": 255,
+  "device": "cuda",
+  "inference_runtime_seconds": 0.6467726230621338,
+  "total_pixels": 43264,
+  "valid_pixels": 43264,
+  "invalid_pixel_count": 0,
+  "class_pixel_counts_valid_only": {
+    "0": 10,
+    "1": 6636,
+    "2": 34622,
+    "3": 1996
+  },
+  "class_pixel_proportions_valid_only": {
+    "0": 0.00023113905325443786,
+    "1": 0.15338387573964496,
+    "2": 0.8002496301775148,
+    "3": 0.0461353550295858
+  },
+  "class_proportions_note": "Proportions are pixel counts over valid pixels in this image; not calibrated class probabilities.",
+  "preprocessing": {
+    "config_type": "PreprocessingConfig",
+    "config_dict": {
+      "operation_order": [
+        "background",
+        "asinh",
+        "normalize",
+        "contrast"
+      ],
+      "invalid_fill": 0.0,
+      "background": null,
+      "asinh": null,
+      "normalize": {
+        "lower_percentile": 0.5,
+        "upper_percentile": 99.5
+      },
+      "contrast": null
+    },
+    "applied_operations": [
+      "normalize"
+    ],
+    "config_digest": "d8fdc8fe480f62aaf21ea0e20f206ac60ac43e070cc8ee7dde6991f8fbf1b061"
+  },
+  "outputs": {
+    "prediction_npy": "C:\\Users\\souro\\Desktop\\galaxy-segmentation\\backend\\app\\storage\\analyses\\44939e2b7a29\\outputs\\1-1548\\prediction.npy",
+    "class_probabilities_npy": "C:\\Users\\souro\\Desktop\\galaxy-segmentation\\backend\\app\\storage\\analyses\\44939e2b7a29\\outputs\\1-1548\\class_probabilities.npy",
+    "predicted_mask_png": "C:\\Users\\souro\\Desktop\\galaxy-segmentation\\backend\\app\\storage\\analyses\\44939e2b7a29\\outputs\\1-1548\\predicted_mask.png",
+    "original_display_png": "C:\\Users\\souro\\Desktop\\galaxy-segmentation\\backend\\app\\storage\\analyses\\44939e2b7a29\\outputs\\1-1548\\original_display.png",
+    "overlay_png": "C:\\Users\\souro\\Desktop\\galaxy-segmentation\\backend\\app\\storage\\analyses\\44939e2b7a29\\outputs\\1-1548\\overlay.png",
+    "four_panel_png": "C:\\Users\\souro\\Desktop\\galaxy-segmentation\\backend\\app\\storage\\analyses\\44939e2b7a29\\outputs\\1-1548\\four_panel.png",
+    "metadata_json": "C:\\Users\\souro\\Desktop\\galaxy-segmentation\\backend\\app\\storage\\analyses\\44939e2b7a29\\outputs\\1-1548\\metadata.json",
+    "class_statistics_csv": "C:\\Users\\souro\\Desktop\\galaxy-segmentation\\backend\\app\\storage\\analyses\\44939e2b7a29\\outputs\\1-1548\\class_statistics.csv"
+  },
+  "class_statistics": {
+    "valid_pixels": 43264,
+    "invalid_pixels": 0,
+    "rows": [
+      {
+        "class_id": 0,
+        "class_name": "Galaxy center or core",
+        "pixel_count": 10,
+        "percentage_valid_pixels": 0.023113905325443787,
+        "present": true
+      },
+      {
+        "class_id": 1,
+        "class_name": "Galaxy bar",
+        "pixel_count": 6636,
+        "percentage_valid_pixels": 15.338387573964496,
+        "present": true
+      },
+      {
+        "class_id": 2,
+        "class_name": "Galaxy arms",
+        "pixel_count": 34622,
+        "percentage_valid_pixels": 80.02496301775149,
+        "present": true
+      },
+      {
+        "class_id": 3,
+        "class_name": "Star",
+        "pixel_count": 1996,
+        "percentage_valid_pixels": 4.61353550295858,
+        "present": true
+      }
+    ]
+  },
+  "analysis_id": "44939e2b7a29",
+  "original_filename": "imagedata_1-1548.fits",
+  "status": "completed"
+}

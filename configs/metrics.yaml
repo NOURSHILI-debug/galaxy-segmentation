@@ -1,0 +1,39 @@
+# D6 evaluation metric configuration
+
+num_classes: 4
+ignore_index: 255
+class_names:
+  0: Galaxy center or core
+  1: Galaxy bar
+  2: Galaxy arms
+  3: Star
+
+metrics:
+  - per_class_dice
+  - macro_dice
+  - per_class_iou
+  - macro_iou
+  - per_class_precision
+  - per_class_recall
+  - per_class_f1
+  - macro_f1
+  - pixel_accuracy
+
+aggregation:
+  method: count_based_confusion_matrix
+  batch_averaging: forbidden
+
+absent_class_policy:
+  default: exclude
+  options:
+    exclude: Exclude classes with zero ground-truth support from macro averages; report undefined per-class recall/f1/iou/dice as null.
+    zero: Include absent ground-truth classes as 0.0 in macro averages.
+  rationale: >
+    Exclude avoids rewarding/penalizing batches where a rare class is absent in
+    GT; confusion matrix still records any false positives. Pixel accuracy is
+    unaffected. Policy must be reported with every metric result.
+
+effective_pixel_policy:
+  rule: valid_mask & (target != ignore_index)
+  invalid_image_pixels_counted: false
+  ignore_index_counted: false

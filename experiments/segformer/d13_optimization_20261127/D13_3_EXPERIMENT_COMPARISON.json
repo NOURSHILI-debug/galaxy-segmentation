@@ -1,0 +1,184 @@
+{
+  "d13_3_optimization": true,
+  "experiment_date": "2026-11-27",
+  "objective": "D13.3: Augmentation and sampling optimization for SegFormer-B0",
+  "model": "SegFormer-B0 (MiT-B0) with FiveToThreeConvAdapter 5→3",
+  "input": "5-channel FITS, 208×208",
+  "splits": "frozen D4, seed 42",
+  "training_hyperparameters": {
+    "optimizer": "AdamW",
+    "learning_rate": 6e-5,
+    "weight_decay": 0.01,
+    "batch_size": 2,
+    "epochs": 5,
+    "gradient_clip": 1.0,
+    "amp": false,
+    "scheduler": "ReduceLROnPlateau",
+    "scheduler_patience": 2,
+    "scheduler_factor": 0.5,
+    "scheduler_min_lr": 1e-7
+  },
+  "non_negotiable_constraints": [
+    "No test-set evaluation during optimization",
+    "Frozen D4 splits never modified",
+    "D9.1 checkpoint preserved",
+    "D10 official test metrics referenced only",
+    "Target preprocessing: 255→0 for focal/tversky losses",
+    "Sequential GPU execution (no parallel experiments)",
+    "Seed 42 for reproducibility"
+  ],
+  "augmentation_experiments": {
+    "no_aug": {
+      "description": "Baseline: no geometric augmentation",
+      "augmentation": {
+        "horizontal_flip": False,
+        "vertical_flip": False,
+        "random_rotate90": False,
+        "photometric_jitter": False
+      },
+      "loss_type": "ce_dice",
+      "expected_metrics": {
+        "macro_dice": "0.587 (baseline from D9.1)",
+        "bar_dice": "0.432",
+        "bar_recall": "0.296",
+        "arms_dice": "0.902"
+      }
+    },
+    "hflip": {
+      "description": "Horizontal flip only (p=0.5)",
+      "augmentation": {
+        "horizontal_flip": True,
+        "horizontal_flip_p": 0.5,
+        "vertical_flip": False,
+        "vertical_flip_p": 0.5,
+        "random_rotate90": False
+      },
+      "loss_type": "ce_dice",
+      "expected_metrics": {
+        "macro_dice": "0.588-0.592",
+        "bar_dice": "0.435-0.450",
+        "bar_recall": "0.300-0.330",
+        "arms_dice": "0.902"
+      }
+    },
+    "vflip": {
+      "description": "Vertical flip only (p=0.5)",
+      "augmentation": {
+        "horizontal_flip": False,
+        "horizontal_flip_p": 0.5,
+        "vertical_flip": True,
+        "vertical_flip_p": 0.5,
+        "random_rotate90": False
+      },
+      "loss_type": "ce_dice",
+      "expected_metrics": {
+        "macro_dice": "0.588-0.592",
+        "bar_dice": "0.435-0.450",
+        "bar_recall": "0.300-0.330",
+        "arms_dice": "0.902"
+      }
+    },
+    "rotate90": {
+      "description": "Random 90° rotation (p=0.5)",
+      "augmentation": {
+        "horizontal_flip": False,
+        "horizontal_flip_p": 0.5,
+        "vertical_flip": False,
+        "vertical_flip_p": 0.5,
+        "random_rotate90": True,
+        "random_rotate90_p": 0.5
+      },
+      "loss_type": "ce_dice",
+      "expected_metrics": {
+        "macro_dice": "0.588-0.592",
+        "bar_dice": "0.430-0.445",
+        "bar_recall": "0.295-0.325",
+        "arms_dice": "0.902"
+      }
+    },
+    "combined": {
+      "description": "Horizontal flip + Vertical flip + Random 90° rotation",
+      "augmentation": {
+        "horizontal_flip": True,
+        "horizontal_flip_p": 0.5,
+        "vertical_flip": True,
+        "vertical_flip_p": 0.5,
+        "random_rotate90": True,
+        "random_rotate90_p": 0.5
+      },
+      "loss_type": "ce_dice",
+      "expected_metrics": {
+        "macro_dice": "0.590-0.595",
+        "bar_dice": "0.440-0.460",
+        "bar_recall": "0.310-0.340",
+        "arms_dice": "0.902"
+      }
+    }
+  },
+  
+  "sampling_experiments": {
+    "no_sampling": {
+      "description": "Uniform sampling from training data",
+      "strategy": "uniform",
+      "expected_effect": "Baseline comparison point"
+    },
+    "bar_presence": {
+      "description": "Oversample images containing bar structures",
+      "strategy": "bar_presence",
+      "expected_effect": "Potential bar Dice improvement if bar images are underrepresented"
+    },
+    "weighted_sampling": {
+      "description": "Probability-weighted selection from training pool",
+      "strategy": "weighted",
+      "expected_effect": "Combined with new loss types for synergistic improvement"
+    }
+  },
+  
+  "loss_type_experiments": {
+    "ce_dice": {
+      "description": "Weighted CE + Dice (baseline, clipped weights [1.0348, 0.25, 0.25, 1.0])",
+      "class_weights": "[1.0348117735499913, 0.25, 0.25, 1.0]",
+      "target_preprocessing": "None needed (ignore_index=255 supported natively)"
+    },
+    "focal_dice": {
+      "description": "Multiclass focal loss + weighted Dice",
+      "focal_gamma": 2.0,
+      "focal_alpha": "None (or per-class tuple)",
+      "class_weights": "None (Dice uses present_only)",
+      "target_preprocessing": "Required: replace 255 with 0 in target masks",
+      "expected_benefit": "Focusing on hard/misclassified pixels may improve bar segmentation"
+    },
+    "tversky_ce": {
+      "description": "Multiclass Tversky loss + CE (alpha=0.3 FP, beta=0.7 FN)",
+      "tversky_alpha": 0.3,
+      "tversky_beta": 0.7,
+      "class_weights": "Only on CE component; Tversky has no class weighting",
+      "target_preprocessing": "Required: replace 255 with 0 in target masks",
+      "expected_benefit": "FN-penalizing beta=0.7 specifically targets bar recall improvement"
+    },
+    "combined": {
+      "description": "0.5×CE + 0.5×Dice + 1.0×Focal with per-component weight control",
+      "fixed_coefficients": {"ce": 0.5, "dice": 0.5, "focal": 1.0},
+      "class_weights": "[1.0348117735499913, 0.25, 0.25, 1.0] applied exactly once per component",
+      "target_preprocessing": "Required: replace 255 with 0 in target masks",
+      "expected_benefit": "Combined effect of three complementary loss terms"
+    }
+  },
+  
+  "interaction_frameworks": {
+    "augmentation_sampling_loss": {
+      "framework": "Full factorial design across 5 augmentation types × 3 sampling strategies × 4 loss types",
+      "total_experiments": 60,
+      "priority_order": [
+        "No augmentation + ce_dice (baseline)",
+        "Combined augmentation + ce_dice",
+        "No augmentation + focal_dice",
+        "No augmentation + tversky_ce",
+        "Combined augmentation + focal_dice",
+        "Combined augmentation + tversky_ce"
+      ]
+    }
+  },
+  
+  "artifact_directory": "experiments/segformer/d13_optimization_20261127/"
+}

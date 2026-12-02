@@ -1,0 +1,240 @@
+[
+  {
+    "sample_id": "1-117233",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-117233.fits",
+    "mask_path": "dataset/raw/mask_1-117233.fits",
+    "macro_dice": 0.9666666666666667,
+    "selection_reason": "strong_prediction_high_sample_macro_dice",
+    "per_class_dice": {
+      "Galaxy center or core": 0.9333333333333333,
+      "Galaxy bar": null,
+      "Galaxy arms": null,
+      "Star": 1.0
+    }
+  },
+  {
+    "sample_id": "1-413103",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-413103.fits",
+    "mask_path": "dataset/raw/mask_1-413103.fits",
+    "macro_dice": 0.9648446490218642,
+    "selection_reason": "strong_prediction_high_sample_macro_dice",
+    "per_class_dice": {
+      "Galaxy center or core": 0.9090909090909091,
+      "Galaxy bar": null,
+      "Galaxy arms": 0.9854430379746836,
+      "Star": 1.0
+    }
+  },
+  {
+    "sample_id": "1-126455",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-126455.fits",
+    "mask_path": "dataset/raw/mask_1-126455.fits",
+    "macro_dice": 0.7498993153443415,
+    "selection_reason": "moderate_prediction_mid_sample_macro_dice",
+    "per_class_dice": {
+      "Galaxy center or core": 0.3076923076923077,
+      "Galaxy bar": null,
+      "Galaxy arms": 0.9420056383407168,
+      "Star": 1.0
+    }
+  },
+  {
+    "sample_id": "1-165532",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-165532.fits",
+    "mask_path": "dataset/raw/mask_1-165532.fits",
+    "macro_dice": 0.7494285109738973,
+    "selection_reason": "moderate_prediction_mid_sample_macro_dice",
+    "per_class_dice": {
+      "Galaxy center or core": 0.3333333333333333,
+      "Galaxy bar": 0.7056410256410256,
+      "Galaxy arms": 0.9587396849212303,
+      "Star": 1.0
+    }
+  },
+  {
+    "sample_id": "1-143402",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-143402.fits",
+    "mask_path": "dataset/raw/mask_1-143402.fits",
+    "macro_dice": 0.10149522353362692,
+    "selection_reason": "difficult_prediction_low_sample_macro_dice",
+    "per_class_dice": {
+      "Galaxy center or core": 0.18181818181818182,
+      "Galaxy bar": 0.021172265249071995,
+      "Galaxy arms": null,
+      "Star": null
+    }
+  },
+  {
+    "sample_id": "1-28190",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-28190.fits",
+    "mask_path": "dataset/raw/mask_1-28190.fits",
+    "macro_dice": 0.11827130669127921,
+    "selection_reason": "difficult_prediction_low_sample_macro_dice",
+    "per_class_dice": {
+      "Galaxy center or core": 0.24,
+      "Galaxy bar": 0.10829027184902269,
+      "Galaxy arms": 0.006523648224814954,
+      "Star": null
+    }
+  },
+  {
+    "sample_id": "1-482984",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-482984.fits",
+    "mask_path": "dataset/raw/mask_1-482984.fits",
+    "macro_dice": 0.153714288841929,
+    "selection_reason": "difficult_prediction_low_sample_macro_dice",
+    "per_class_dice": {
+      "Galaxy center or core": 0.36363636363636365,
+      "Galaxy bar": 0.09792284866468842,
+      "Galaxy arms": 0.030848963474827247,
+      "Star": 0.12244897959183673
+    }
+  },
+  {
+    "sample_id": "1-144441",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-144441.fits",
+    "mask_path": "dataset/raw/mask_1-144441.fits",
+    "macro_dice": 0.16166916541729137,
+    "selection_reason": "difficult_prediction_low_sample_macro_dice",
+    "per_class_dice": {
+      "Galaxy center or core": 0.17391304347826086,
+      "Galaxy bar": 0.14942528735632185,
+      "Galaxy arms": null,
+      "Star": null
+    }
+  },
+  {
+    "sample_id": "1-585418",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-585418.fits",
+    "mask_path": "dataset/raw/mask_1-585418.fits",
+    "macro_dice": 0.25,
+    "selection_reason": "confusing_galaxy_core_low_core_dice",
+    "per_class_dice": {
+      "Galaxy center or core": 0.0,
+      "Galaxy bar": null,
+      "Galaxy arms": null,
+      "Star": 0.5
+    }
+  },
+  {
+    "sample_id": "1-455713",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-455713.fits",
+    "mask_path": "dataset/raw/mask_1-455713.fits",
+    "macro_dice": 0.32941071587768567,
+    "selection_reason": "confusing_galaxy_core_low_core_dice",
+    "per_class_dice": {
+      "Galaxy center or core": 0.0,
+      "Galaxy bar": null,
+      "Galaxy arms": 0.988232147633057,
+      "Star": 0.0
+    }
+  },
+  {
+    "sample_id": "1-179947",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-179947.fits",
+    "mask_path": "dataset/raw/mask_1-179947.fits",
+    "macro_dice": 0.3278096935161038,
+    "selection_reason": "difficult_galaxy_bar_low_bar_dice",
+    "per_class_dice": {
+      "Galaxy center or core": 0.631578947368421,
+      "Galaxy bar": 0.024040439663786516,
+      "Galaxy arms": null,
+      "Star": null
+    }
+  },
+  {
+    "sample_id": "1-1548",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-1548.fits",
+    "mask_path": "dataset/raw/mask_1-1548.fits",
+    "macro_dice": 0.43186067879134876,
+    "selection_reason": "difficult_galaxy_arms_low_arms_dice",
+    "per_class_dice": {
+      "Galaxy center or core": 0.625,
+      "Galaxy bar": 0.10126358575594238,
+      "Galaxy arms": 0.0011791294094526874,
+      "Star": 1.0
+    }
+  },
+  {
+    "sample_id": "1-419243",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-419243.fits",
+    "mask_path": "dataset/raw/mask_1-419243.fits",
+    "macro_dice": 0.5541033137505165,
+    "selection_reason": "missed_or_difficult_star_low_star_recall",
+    "per_class_dice": {
+      "Galaxy center or core": 0.4,
+      "Galaxy bar": 0.8441640378548896,
+      "Galaxy arms": 0.9722492171471764,
+      "Star": 0.0
+    }
+  },
+  {
+    "sample_id": "1-139162",
+    "split": "test",
+    "image_path": "dataset/raw/imagedata_1-139162.fits",
+    "mask_path": "dataset/raw/mask_1-139162.fits",
+    "macro_dice": 0.7581142303202959,
+    "selection_reason": "star_false_positive_high_star_fp",
+    "per_class_dice": {
+      "Galaxy center or core": 0.5333333333333333,
+      "Galaxy bar": null,
+      "Galaxy arms": 0.9828951273072586,
+      "Star": null
+    }
+  },
+  {
+    "sample_id": "1-601577",
+    "split": "val",
+    "image_path": "dataset/raw/imagedata_1-601577.fits",
+    "mask_path": "dataset/raw/mask_1-601577.fits",
+    "macro_dice": 0.9966359302016022,
+    "selection_reason": "validation_strong_example",
+    "per_class_dice": {
+      "Galaxy center or core": 1.0,
+      "Galaxy bar": null,
+      "Galaxy arms": 0.9899077906048065,
+      "Star": 1.0
+    }
+  },
+  {
+    "sample_id": "1-146352",
+    "split": "val",
+    "image_path": "dataset/raw/imagedata_1-146352.fits",
+    "mask_path": "dataset/raw/mask_1-146352.fits",
+    "macro_dice": 0.7582503538849279,
+    "selection_reason": "validation_moderate_example",
+    "per_class_dice": {
+      "Galaxy center or core": 0.18181818181818182,
+      "Galaxy bar": 0.8850698174006445,
+      "Galaxy arms": 0.9661134163208852,
+      "Star": 1.0
+    }
+  },
+  {
+    "sample_id": "1-605276",
+    "split": "val",
+    "image_path": "dataset/raw/imagedata_1-605276.fits",
+    "mask_path": "dataset/raw/mask_1-605276.fits",
+    "macro_dice": 0.0,
+    "selection_reason": "validation_difficult_example",
+    "per_class_dice": {
+      "Galaxy center or core": 0.0,
+      "Galaxy bar": null,
+      "Galaxy arms": null,
+      "Star": null
+    }
+  }
+]

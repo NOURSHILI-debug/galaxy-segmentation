@@ -1,0 +1,88 @@
+# ============================================================
+# D5 dataset / DataLoader configuration (integration)
+# ============================================================
+# Connects D4 frozen splits -> D1 FITS loader -> D3 preprocessing
+# -> GalaxySegmentationDataset -> DataLoader -> SegFormer contract.
+#
+# This file documents the D5 integration defaults. It is not a
+# training recipe and does not select a preprocessing experiment.
+
+# --- Frozen split artifacts (D4) ---
+splits:
+  directory: dataset/metadata
+  train_csv: dataset/metadata/train.csv
+  val_csv: dataset/metadata/val.csv
+  test_csv: dataset/metadata/test.csv
+  manifest_csv: dataset/metadata/manifest.csv
+  split_summary: dataset/metadata/split_summary.json
+  regenerate: false
+
+# --- D1 loader ---
+loader:
+  # None preserves all five documented positional bands in order.
+  # An explicit list, e.g. [1, 2, 3], selects bands by image HDU index.
+  # Do not choose a 3-band subset silently; the 5->3 strategy is unresolved.
+  band_indices: null
+  documented_band_order: [g, r, i, z, y]
+  band_order_header_verified: false
+
+# --- D3 preprocessing ---
+preprocessing:
+  config_source: configs/preprocessing.yaml
+  # Default integration profile is E0 (deterministic percentile normalisation).
+  # E1/E2/E4 are configured experiments; E3 requires OpenCV (not installed).
+
+# --- Spatial preparation ---
+spatial:
+  policy: native
+  original_size: [208, 208]
+  prepared_size: [208, 208]
+  resize: false
+  pad_to: null
+  interpolation: none
+  mask_interpolation: nearest  # relevant only if future resizing is explicitly added
+  rationale: >
+    Preserve native 208x208 galaxy geometry. SegFormer upsamples logits back to
+    the input resolution, so no padding/resizing is required for shape
+    compatibility. Each galaxy is one prepared sample.
+
+# --- DataLoader integration defaults ---
+dataloader:
+  batch_size: 2
+  eval_batch_size: 2
+  num_workers: 0
+  pin_memory: false
+  drop_last: false
+  shuffle_train: true
+  shuffle_val: false
+  shuffle_test: false
+  seed: 42
+
+# --- Model-input channel decision (D8 resolved for pilot) ---
+model_input:
+  dataset_output_channels: 5  # when band_indices is null
+  pretrained_mit_b0_expected_channels: 3
+  decision_status: resolved_for_d8_pilot_option_b
+  selected_option: B
+  selected_strategy: five_channel_adapter
+  rationale: >
+    D8 inspected FITS headers (no FILTER/EXTNAME/BUNIT; band identity not header-verified),
+    documented positional order g,r,i,z,y, and SegFormer-B0 pretrained 3-channel stem constraint.
+    Option B preserves all five documented bands via an explicit trainable 1x1 Conv2d 5->3
+    adapter before the unchanged pretrained MiT-B0 stem. This avoids arbitrary band discard
+    under unresolved physical-band verification. It is an engineering adaptation for a
+    controlled pilot, not a claim of physical band optimality.
+  caveats:
+    - band_order_header_verified: false
+    - no ablation/tuning performed
+    - pilot results are feasibility-only, not performance claims
+  options:
+    - id: A
+      name: select_three_bands
+      summary: Keep pretrained 3-channel stem; select 3 documented positional bands. Requires defensible band-selection evidence.
+    - id: B
+      name: five_channel_adapter
+      summary: Preserve all 5 bands; explicit adapter/projection before pretrained stem. Selected for D8 pilot.
+    - id: C
+      name: other_justified
+      summary: Another traceable, evidence-supported strategy.

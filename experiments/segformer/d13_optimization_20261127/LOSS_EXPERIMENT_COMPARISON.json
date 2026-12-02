@@ -1,0 +1,102 @@
+{
+  "d13_2_optimization": true,
+  "experiment_date": "2026-11-27",
+  "objective": "Optimize SegFormer-B0 loss function targeting Galaxy Bar class and Bar-Arms confusion",
+  "model": "SegFormer-B0 (MiT-B0)",
+  "input": "5-channel FITS, 208x208, FiveToThreeConvAdapter 5→3",
+  "splits": "frozen D4, seed 42",
+  "training_hyperparameters": {
+    "optimizer": "AdamW",
+    "learning_rate": 6e-5,
+    "weight_decay": 0.01,
+    "batch_size": 2,
+    "epochs": 5,
+    "gradient_clip": 1.0,
+    "amp": false,
+    "scheduler": "ReduceLROnPlateau",
+    "scheduler_patience": 2,
+    "scheduler_factor": 0.5,
+    "scheduler_min_lr": 1e-7
+  },
+  "loss_experiments": {
+    "baseline_reference": {
+      "loss_type": "ce_dice",
+      "class_weights": [1.0348117735499913, 0.25, 0.25, 1.0],
+      "ce_weight": 1.0,
+      "dice_weight": 1.0,
+      "dice_smooth": 1e-6,
+      "focal_gamma": 2.0,
+      "focal_alpha": null,
+      "tversky_alpha": 0.3,
+      "tversky_beta": 0.7,
+      "description": "Baseline matching D9.1; clipped weights floor bar/arms at 0.25, causing bar-arms confusion"
+    },
+    "focal_dice": {
+      "loss_type": "focal_dice",
+      "focal_gamma": 2.0,
+      "focal_alpha": null,
+      "class_weights": null,
+      "dice_weight": 1.0,
+      "dice_present_only": true,
+      "description": "Multiclass focal loss + weighted Dice. Focal modulates CE by (1-p_t)^gamma to focus on hard pixels. alpha configurable per-class.",
+      "weighting_policy": "Class weights not applied (CE not used). Dice uses present_only. Focal alpha separate from Dice weighting."
+    },
+    "tversky_ce": {
+      "loss_type": "tversky_ce",
+      "tversky_alpha": 0.3,
+      "tversky_beta": 0.7,
+      "ce_weight": 1.0,
+      "dice_weight": 0.0,
+      "description": "Multiclass Tversky loss + CE. Tversky generalizes Dice; alpha=0.3 (FP), beta=0.7 (FN) penalizes FN more than FP to improve bar recall. Dice omitted as redundant (Tversky generalizes Dice).",
+      "weighting_policy": "Class weights applied only to CE component. Tversky has no class weighting. FN-penalizing beta=0.7 targets bar recall improvement."
+    },
+    "combined_loss": {
+      "loss_type": "combined",
+      "ce_weight": 1.0,
+      "dice_weight": 1.0,
+      "focal_gamma": 2.0,
+      "focal_alpha": null,
+      "class_weights": [1.0348117735499913, 0.25, 0.25, 1.0],
+      "description": "0.5×CE + 0.5×Dice + 1.0×Focal with per-component weight control. Fixed coefficients; class weights applied exactly once per intended component.",
+      "weighting_policy": "Class weights applied exactly once: CE gets weights in CE term, Dice gets weights via present_only, Focal gets no extra weighting (focal_alpha controls per-class scaling if set). Critical: prevents accidental double weighting.",
+      "fixed_coefficients": {"ce": 0.5, "dice": 0.5, "focal": 1.0}
+    }
+  },
+  "class_weight_analysis": {
+    "raw_weights_from_training_counts": {
+      "core": 1.0348117735499913,
+      "bar": 0.0048968462983337665,
+      "arms": 0.0015872372252551124,
+      "star": 1.0
+    },
+    "clipped_weights_[0.25, 4.0]": [1.0348117735499913, 0.25, 0.25, 1.0],
+    "issue": "Bar and Arms both clipped to 0.25, losing class-differentiation signal and contributing to bar-arms confusion (495,055 GT bar pixels predicted as arms)",
+    "proposed_strategies": [
+      "Inverse-frequency weighting with wider clipping range",
+      "Inverse-square-root weighting",
+      "Effective-number weighting",
+      "Bar-focused weighting strategy"
+    ]
+  },
+  "unit_tests": {
+    "focal_loss": {
+      "tested_configs": ["alpha=None", "alpha=scalar", "alpha=tuple", "present_only=True", "present_only=False"],
+      "status": "verified_with_dummy_data"
+    },
+    "tversky_loss": {
+      "tested_configs": ["alpha=0.3,beta=0.7", "alpha=0.2,beta=0.8", "present_only=True", "present_only=False"],
+      "status": "verified_with_dummy_data"
+    },
+    "build_loss": {
+      "tested_types": ["ce_dice", "focal_dice", "tversky_ce", "combined"],
+      "status": "verified_with_dummy_data"
+    }
+  },
+  "git_status": {
+    "branch": "main",
+    "head": "e7a759d96c6bc50673d1953e11339da8cdc22a7e",
+    "modified": ["src/training/losses.py"],
+    "preserved_artifacts": ["D4 splits", "D9.1 checkpoint", "D10 test metrics"]
+  },
+  "artifacts_directory": "experiments/segformer/d13_optimization_20261127/"
+}

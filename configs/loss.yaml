@@ -1,0 +1,30 @@
+# D6 loss configuration
+# All values are explicit; no test/validation tuning performed.
+
+num_classes: 4
+ignore_index: 255
+class_names:
+  0: Galaxy center or core
+  1: Galaxy bar
+  2: Galaxy arms
+  3: Star
+
+cross_entropy:
+  enabled: true
+  weight: 1.0
+  class_weights: null  # deferred: compute from training split only if used
+
+dice:
+  enabled: true
+  weight: 1.0
+  smooth: 1.0e-6
+  present_only: true
+
+combined:
+  formula: total_loss = ce_weight * ce_loss + dice_weight * dice_loss
+  all_invalid_loss: error  # error | zero
+
+effective_pixel_policy:
+  rule: valid_mask & (target != ignore_index)
+  invalid_image_pixels_counted: false
+  ignore_index_counted: false

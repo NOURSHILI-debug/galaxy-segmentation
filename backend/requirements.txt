@@ -1,0 +1,4 @@
+fastapi>=0.115.0
+uvicorn>=0.30.0
+python-multipart>=0.0.9
+# Core project dependencies are provided by the main .venv (torch, astropy, numpy, matplotlib, etc.)

@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "device": "cuda",
+  "train_samples": 8,
+  "val_samples": 4,
+  "batch_image_shape": [
+    2,
+    5,
+    208,
+    208
+  ],
+  "logits_shape": [
+    2,
+    4,
+    208,
+    208
+  ],
+  "train_loss": 2.26252818107605,
+  "val_loss": 1.8585239052772522,
+  "val_macro_dice": 0.2672524626696625,
+  "checkpoint": "C:\\Users\\souro\\Desktop\\galaxy-segmentation\\experiments\\segformer\\d8_pilot_5ch_adapter_20260523\\smoke_checkpoints\\smoke.pt",
+  "checkpoint_epoch": 1,
+  "input_strategy": "five_channel_adapter",
+  "band_count": 5,
+  "class_weights_provenance": {
+    "counts": [
+      17293,
+      3654361,
+      11275263,
+      17895
+    ],
+    "effective_pixels": 14964812,
+    "weights": [
+      1.0348117735499913,
+      0.25,
+      0.25,
+      1.0
+    ],
+    "num_classes": 4,
+    "ignore_index": 255,
+    "source": "training_split_only"
+  },
+  "torch": "2.14.1+cu126",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+}

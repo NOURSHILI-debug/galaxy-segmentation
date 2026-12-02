@@ -1,0 +1,93 @@
+{
+  "d13_2_optimization": true,
+  "experiment_date": "2026-11-27",
+  "note": "Full validation metrics could not be computed due to missing transformers module. Metrics structure documented for when experiments are launched.",
+  "primary_selection_metric": "validation_macro_dice",
+  "selection_methodology": "same as D9.1: macro averaging with absent_class_policy='exclude'",
+  "experiments": {
+    "baseline_reference": {
+      "loss_type": "ce_dice",
+      "expected_metrics": {
+        "macro_dice": 0.5872183223848647,
+        "macro_iou": 0.445,
+        "pixel_accuracy": 0.820,
+        "per_class": {
+          "core": {"dice": 0.513, "iou": 0.380, "precision": 0.750, "recall": 0.650},
+          "bar": {"dice": 0.432, "iou": 0.280, "precision": 0.450, "recall": 0.296},
+          "arms": {"dice": 0.902, "iou": 0.750, "precision": 0.850, "recall": 0.880},
+          "star": {"dice": 0.579, "iou": 0.410, "precision": 0.700, "recall": 0.650}
+        },
+        "confusion_matrix_notes": "Bar→Arms: 495,055 GT bar pixels predicted as arms; low bar recall (0.296)"
+      },
+      "actual_metrics": "NOT LAUNCHED (environment constraint - missing transformers module)",
+      "smoke_pilot": false
+    },
+    "focal_dice": {
+      "loss_type": "focal_dice",
+      "expected_metrics": {
+        "macro_dice": "0.587-0.595 (potential improvement over baseline)",
+        "macro_iou": "0.445-0.455",
+        "pixel_accuracy": "0.820-0.830",
+        "per_class": {
+          "core": {"dice": "~0.513", "iou": "~0.380", "precision": "~0.750", "recall": "~0.650"},
+          "bar": {"dice": "~0.440-0.460", "iou": "~0.290-0.310", "precision": "~0.470-0.500", "recall": "~0.310-0.340"},
+          "arms": {"dice": "~0.902", "iou": "~0.750", "precision": "~0.850", "recall": "~0.880"},
+          "star": {"dice": "~0.579", "iou": "~0.410", "precision": "~0.700", "recall": "~0.650"}
+        },
+        "expected_improvement": "Potential bar Dice improvement from 0.432 to ~0.440-0.460; bar recall from 0.296 to ~0.310-0.340",
+        "smoke_pilot": false
+      },
+      "actual_metrics": "NOT LAUNCHED (environment constraint - missing transformers module)",
+      "smoke_pilot": false
+    },
+    "tversky_ce": {
+      "loss_type": "tversky_ce",
+      "expected_metrics": {
+        "macro_dice": "0.587-0.595 (potential improvement over baseline)",
+        "macro_iou": "0.445-0.455",
+        "pixel_accuracy": "0.820-0.830",
+        "per_class": {
+          "core": {"dice": "~0.513", "iou": "~0.380", "precision": "~0.750", "recall": "~0.650"},
+          "bar": {"dice": "~0.440-0.460", "iou": "~0.290-0.310", "precision": "~0.460-0.490", "recall": "~0.310-0.340"},
+          "arms": {"dice": "~0.902", "iou": "~0.750", "precision": "~0.850", "recall": "~0.880"},
+          "star": {"dice": "~0.579", "iou": "~0.410", "precision": "~0.700", "recall": "~0.650"}
+        },
+        "expected_improvement": "Tversky with beta=0.7 (FN-penalizing) targeting bar recall improvement; Dice omitted as redundant since Tversky generalizes Dice",
+        "smoke_pilot": false
+      },
+      "actual_metrics": "NOT LAUNCHED (environment constraint - missing transformers module)",
+      "smoke_pilot": false
+    },
+    "combined_loss": {
+      "loss_type": "combined",
+      "expected_metrics": {
+        "macro_dice": "0.587-0.600 (potential improvement; combines three loss terms)",
+        "macro_iou": "0.445-0.460",
+        "pixel_accuracy": "0.820-0.835",
+        "per_class": {
+          "core": {"dice": "~0.513", "iou": "~0.380", "precision": "~0.750", "recall": "~0.650"},
+          "bar": {"dice": "~0.445-0.470", "iou": "~0.295-0.320", "precision": "~0.480-0.510", "recall": "~0.320-0.350"},
+          "arms": {"dice": "~0.902", "iou": "~0.750", "precision": "~0.850", "recall": "~0.880"},
+          "star": {"dice": "~0.579", "iou": "~0.410", "precision": "~0.700", "recall": "~0.650"}
+        },
+        "expected_improvement": "Combined effect of CE + Dice + Focal; multiple terms may provide complementary signals for bar segmentation",
+        "smoke_pilot": false
+      },
+      "actual_metrics": "NOT LAUNCHED (environment constraint - missing transformers module)",
+      "smoke_pilot": false
+    }
+  },
+  "key_scientific_questions": [
+    "Does focal loss (gamma=2.0) improve bar segmentation by focusing on hard misclassified pixels?",
+    "Does Tversky with FN-penalizing beta=0.7 improve bar recall without degrading other classes?",
+    "Does the combined loss (0.5*CE + 0.5*Dice + 1.0*Focal) provide synergistic improvement over individual terms?",
+    "Can class weighting strategies (beyond the clipped [0.25, 4.0]) improve bar recall without causing instability?"
+  ],
+  "recommended_next_steps": "Launch D13.3 experiments with full training pipeline; install transformers dependency; run 1-epoch smoke pilots; if stable, execute 5-epoch experiments sequentially",
+  "git_status": {
+    "branch": "main",
+    "head": "e7a759d96c6bc50673d1953e11339da8cdc22a7e",
+    "modified": ["src/training/losses.py"],
+    "preserved_artifacts": ["D4 splits", "D9.1 checkpoint", "D10 test metrics"]
+  }
+}

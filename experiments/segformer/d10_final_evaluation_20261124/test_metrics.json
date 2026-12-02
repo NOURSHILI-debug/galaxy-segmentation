@@ -1,0 +1,133 @@
+{
+  "experiment": "d10_final_evaluation_20261124",
+  "checkpoint": "experiments\\segformer\\d9_expA_confirmation_20261124\\full\\checkpoints\\best.pt",
+  "checkpoint_epoch": 5,
+  "checkpoint_best_val_macro_dice": 0.5872183223848647,
+  "split": "test",
+  "n_samples": 432,
+  "elapsed_seconds": 31.467021226882935,
+  "peak_gpu_mem_mb": 77.62939453125,
+  "test_split_accessed": true,
+  "tuning_performed": false,
+  "metrics": {
+    "config": {
+      "num_classes": 4,
+      "ignore_index": 255,
+      "absent_class_policy": "exclude",
+      "class_names": [
+        "Galaxy center or core",
+        "Galaxy bar",
+        "Galaxy arms",
+        "Star"
+      ],
+      "aggregation": "count_based_confusion_matrix"
+    },
+    "effective_pixels": 3283687,
+    "batches": 216,
+    "pixel_accuracy": 0.8313472020932567,
+    "macro_precision": 0.6428329697869394,
+    "macro_recall": 0.6649123096031851,
+    "macro_f1": 0.6063342833945118,
+    "macro_iou": 0.462152333316027,
+    "macro_dice": 0.6063342833945118,
+    "per_class": {
+      "Galaxy center or core": {
+        "index": 0,
+        "support": 3679,
+        "predicted_support": 3893,
+        "tp": 1941,
+        "fp": 1952,
+        "fn": 1738,
+        "tn": 3278056,
+        "precision": 0.49858720780888777,
+        "recall": 0.5275890187550965,
+        "f1": 0.5126782884310618,
+        "iou": 0.34469898774640384,
+        "dice": 0.5126782884310618,
+        "present_in_ground_truth": true
+      },
+      "Galaxy bar": {
+        "index": 1,
+        "support": 706693,
+        "predicted_support": 261214,
+        "tp": 208898,
+        "fp": 52316,
+        "fn": 497795,
+        "tn": 2524678,
+        "precision": 0.799719769997014,
+        "recall": 0.29559936209924254,
+        "f1": 0.43164890841785425,
+        "iou": 0.27522466795518896,
+        "dice": 0.4316489084178542,
+        "present_in_ground_truth": true
+      },
+      "Galaxy arms": {
+        "index": 2,
+        "support": 2569669,
+        "predicted_support": 3011436,
+        "tp": 2515919,
+        "fp": 495517,
+        "fn": 53750,
+        "tn": 218501,
+        "precision": 0.835454912540064,
+        "recall": 0.9790829091217584,
+        "f1": 0.9015845428459061,
+        "iou": 0.8208046754748325,
+        "dice": 0.901584542845906,
+        "present_in_ground_truth": true
+      },
+      "Star": {
+        "index": 3,
+        "support": 3646,
+        "predicted_support": 7144,
+        "tp": 3126,
+        "fp": 4018,
+        "fn": 520,
+        "tn": 3276023,
+        "precision": 0.4375699888017917,
+        "recall": 0.857377948436643,
+        "f1": 0.5794253938832251,
+        "iou": 0.4078810020876827,
+        "dice": 0.5794253938832252,
+        "present_in_ground_truth": true
+      }
+    },
+    "confusion_matrix": [
+      [
+        1941,
+        1714,
+        16,
+        8
+      ],
+      [
+        1815,
+        208898,
+        495055,
+        925
+      ],
+      [
+        137,
+        50528,
+        2515919,
+        3085
+      ],
+      [
+        0,
+        74,
+        446,
+        3126
+      ]
+    ]
+  },
+  "git": {
+    "branch": "main",
+    "head": "e7a759d96c6bc50673d1953e11339da8cdc22a7e"
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "torch": "2.14.1+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  }
+}

@@ -1,0 +1,58 @@
+# D10.0 final evaluation configuration (prepared, NOT executed)
+# Selected model: D9.1 confirmation best checkpoint
+# Do NOT run until explicit user approval.
+
+experiment: d10_final_evaluation_20261124
+purpose: "One-time final independent test-set evaluation. No tuning, no training."
+
+selected_checkpoint:
+  path: experiments/segformer/d9_expA_confirmation_20261124/full/checkpoints/best.pt
+  source_experiment: d9_expA_confirmation_20261124
+  epoch: 5
+  validation_macro_dice: 0.5872183223848647
+  validation_macro_iou: 0.44254
+
+data:
+  test_split_csv: dataset/metadata/test.csv
+  train_split_csv: dataset/metadata/train.csv
+  val_split_csv: dataset/metadata/val.csv
+  dataset_config: configs/dataset.yaml
+  preprocessing: E0_default_PreprocessingConfig
+  band_indices: null  # all 5 bands
+  batch_size: 2
+  num_workers: 0
+  pin_memory: false
+  shuffle: false
+
+model:
+  name: segformer_b0
+  encoder_checkpoint: nvidia/mit-b0
+  pretrained: true
+  num_classes: 4
+  ignore_index: 255
+  input_strategy: five_channel_adapter
+  band_indices: null
+  adapter_spec:
+    type: FiveToThreeConvAdapter
+    in_channels: 5
+    out_channels: 3
+    kernel_size: 1
+    bias: true
+    init: kaiming_uniform_weight_uniform_bias
+    trainable: true
+
+metrics:
+  num_classes: 4
+  ignore_index: 255
+  absent_class_policy: exclude
+  class_names:
+    - Galaxy center or core
+    - Galaxy bar
+    - Galaxy arms
+    - Star
+  aggregation: count_based_confusion_matrix  # global pixel aggregation across full test set
+
+integrity:
+  test_split_accessed_before_approval: false
+  tuning_allowed: false
+  overwrite_existing_experiments: false

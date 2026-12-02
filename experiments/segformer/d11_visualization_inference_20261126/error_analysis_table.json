@@ -1,0 +1,37 @@
+[
+  {
+    "observed_problem": "Bar low recall / missed bar regions",
+    "relevant_class": "Galaxy bar (1)",
+    "evidence": "D10 bar recall 0.296, FN=497795 of support 706693; 495055 bar pixels predicted as arms",
+    "possible_explanation": "Bar-arm boundary ambiguity and elongated morphology; class weighting improved Dice over D8 but bar remains hard",
+    "limitation": "Single checkpoint/seed; qualitative examples are descriptive"
+  },
+  {
+    "observed_problem": "Bar confusion with arms",
+    "relevant_class": "Galaxy bar (1), Galaxy arms (2)",
+    "evidence": "GT bar->pred arms = 495055; GT arms->pred bar = 50528",
+    "possible_explanation": "Overlapping/adjacent structures and annotation ambiguity in transition regions",
+    "limitation": "No causal attribution without controlled ablation"
+  },
+  {
+    "observed_problem": "Core missed/confused with bar",
+    "relevant_class": "Galaxy center/core (0)",
+    "evidence": "GT core->pred bar = 1714, recall 0.528, support only 3679 test pixels",
+    "possible_explanation": "Small core extent and proximity to bar; low support makes metrics noisy",
+    "limitation": "Very low test support; do not overinterpret"
+  },
+  {
+    "observed_problem": "Star false positives/missed",
+    "relevant_class": "Star (3)",
+    "evidence": "GT star->pred non-star FN=520, FP=4018, precision 0.438 recall 0.857 support 3646",
+    "possible_explanation": "Compact bright sources can resemble star class; arms/background can create FP star pixels",
+    "limitation": "Low support; precision still limited"
+  },
+  {
+    "observed_problem": "Arms boundary/overprediction into bar",
+    "relevant_class": "Galaxy arms (2)",
+    "evidence": "Arms Dice 0.902 but GT bar->arms large (495055); arms precision 0.835",
+    "possible_explanation": "Arms are dominant class and visually extensive; model favors arm predictions near ambiguous bar regions",
+    "limitation": "Imbalance and annotation overlap may contribute"
+  }
+]

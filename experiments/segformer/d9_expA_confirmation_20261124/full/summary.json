@@ -1,0 +1,1267 @@
+{
+  "best_val_macro_dice": 0.5872183223848647,
+  "best_epoch": 5,
+  "epochs_ran": 5,
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "epoch": 1,
+        "split": "train",
+        "loss": 1.3418809822120383,
+        "ce_loss": 0.6606730078275387,
+        "dice_loss": 0.6812079745250068,
+        "metrics": {
+          "config": {
+            "num_classes": 4,
+            "ignore_index": 255,
+            "absent_class_policy": "exclude",
+            "class_names": [
+              "Galaxy center or core",
+              "Galaxy bar",
+              "Galaxy arms",
+              "Star"
+            ],
+            "aggregation": "count_based_confusion_matrix"
+          },
+          "effective_pixels": 14964812,
+          "batches": 1008,
+          "pixel_accuracy": 0.7233973938329462,
+          "macro_precision": 0.386146482546569,
+          "macro_recall": 0.590743652831531,
+          "macro_f1": 0.33794388532093783,
+          "macro_iou": 0.2574060912357638,
+          "macro_dice": 0.33794388532093783,
+          "per_class": {
+            "Galaxy center or core": {
+              "index": 0,
+              "support": 17293,
+              "predicted_support": 143120,
+              "tp": 7303,
+              "fp": 135817,
+              "fn": 9990,
+              "tn": 14811702,
+              "precision": 0.05102711011738401,
+              "recall": 0.42230960504250276,
+              "f1": 0.09105247080972241,
+              "iou": 0.047697733655541766,
+              "dice": 0.09105247080972241,
+              "present_in_ground_truth": true
+            },
+            "Galaxy bar": {
+              "index": 1,
+              "support": 3654361,
+              "predicted_support": 1554295,
+              "tp": 1044182,
+              "fp": 510113,
+              "fn": 2610179,
+              "tn": 10800338,
+              "precision": 0.6718042585223526,
+              "recall": 0.28573586462859035,
+              "f1": 0.40094104890013854,
+              "iou": 0.25073562711641373,
+              "dice": 0.40094104890013854,
+              "present_in_ground_truth": true
+            },
+            "Galaxy arms": {
+              "index": 2,
+              "support": 11275263,
+              "predicted_support": 12046500,
+              "tp": 9759896,
+              "fp": 2286604,
+              "fn": 1515367,
+              "tn": 1402945,
+              "precision": 0.8101851990204624,
+              "recall": 0.865602514105436,
+              "f1": 0.8369775475378941,
+              "iou": 0.7196572566299315,
+              "dice": 0.8369775475378941,
+              "present_in_ground_truth": true
+            },
+            "Star": {
+              "index": 3,
+              "support": 17895,
+              "predicted_support": 1220897,
+              "tp": 14125,
+              "fp": 1206772,
+              "fn": 3770,
+              "tn": 13740145,
+              "precision": 0.011569362526077138,
+              "recall": 0.7893266275495948,
+              "f1": 0.022804474035996357,
+              "iou": 0.011533747541168335,
+              "dice": 0.022804474035996357,
+              "present_in_ground_truth": true
+            }
+          },
+          "confusion_matrix": [
+            [
+              7303,
+              9492,
+              439,
+              59
+            ],
+            [
+              47253,
+              1044182,
+              2283526,
+              279400
+            ],
+            [
+              88336,
+              499718,
+              9759896,
+              927313
+            ],
+            [
+              228,
+              903,
+              2639,
+              14125
+            ]
+          ]
+        },
+        "samples": 2015,
+        "seconds": 488.9224569797516,
+        "lr": 6e-05
+      },
+      "val": {
+        "epoch": 1,
+        "split": "val",
+        "loss": 1.171161841739107,
+        "ce_loss": 0.6264072498134164,
+        "dice_loss": 0.5447545909771213,
+        "metrics": {
+          "config": {
+            "num_classes": 4,
+            "ignore_index": 255,
+            "absent_class_policy": "exclude",
+            "class_names": [
+              "Galaxy center or core",
+              "Galaxy bar",
+              "Galaxy arms",
+              "Star"
+            ],
+            "aggregation": "count_based_confusion_matrix"
+          },
+          "effective_pixels": 3397652,
+          "batches": 216,
+          "pixel_accuracy": 0.767950926110149,
+          "macro_precision": 0.42219502329779957,
+          "macro_recall": 0.6469621931066752,
+          "macro_f1": 0.37815395462783,
+          "macro_iou": 0.28886962920470455,
+          "macro_dice": 0.37815395462783,
+          "per_class": {
+            "Galaxy center or core": {
+              "index": 0,
+              "support": 3603,
+              "predicted_support": 16113,
+              "tp": 1888,
+              "fp": 14225,
+              "fn": 1715,
+              "tn": 3379824,
+              "precision": 0.11717246943461801,
+              "recall": 0.5240077713016931,
+              "f1": 0.1915195780077095,
+              "iou": 0.10590083015481265,
+              "dice": 0.19151957800770947,
+              "present_in_ground_truth": true
+            },
+            "Galaxy bar": {
+              "index": 1,
+              "support": 812660,
+              "predicted_support": 329181,
+              "tp": 241075,
+              "fp": 88106,
+              "fn": 571585,
+              "tn": 2496886,
+              "precision": 0.7323478572578612,
+              "recall": 0.29664927521964907,
+              "f1": 0.4222566889785881,
+              "iou": 0.2676333254141475,
+              "dice": 0.4222566889785881,
+              "present_in_ground_truth": true
+            },
+            "Galaxy arms": {
+              "index": 2,
+              "support": 2577979,
+              "predicted_support": 2870581,
+              "tp": 2363367,
+              "fp": 507214,
+              "fn": 214612,
+              "tn": 312459,
+              "precision": 0.8233061530052627,
+              "recall": 0.9167518432074117,
+              "f1": 0.8675198584580145,
+              "iou": 0.766035382551432,
+              "dice": 0.8675198584580146,
+              "present_in_ground_truth": true
+            },
+            "Star": {
+              "index": 3,
+              "support": 3410,
+              "predicted_support": 181777,
+              "tp": 2900,
+              "fp": 178877,
+              "fn": 510,
+              "tn": 3215365,
+              "precision": 0.015953613493456267,
+              "recall": 0.8504398826979472,
+              "f1": 0.031319693067007943,
+              "iou": 0.01590897869842611,
+              "dice": 0.031319693067007943,
+              "present_in_ground_truth": true
+            }
+          },
+          "confusion_matrix": [
+            [
+              1888,
+              1715,
+              0,
+              0
+            ],
+            [
+              5799,
+              241075,
+              506844,
+              58942
+            ],
+            [
+              8387,
+              86290,
+              2363367,
+              119935
+            ],
+            [
+              39,
+              101,
+              370,
+              2900
+            ]
+          ]
+        },
+        "macro_dice": 0.37815395462783,
+        "samples": 432,
+        "seconds": 71.11985564231873,
+        "lr": 6e-05
+      },
+      "improved": true,
+      "best_val_macro_dice": 0.37815395462783
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "epoch": 2,
+        "split": "train",
+        "loss": 1.0946294350452517,
+        "ce_loss": 0.5647715247002784,
+        "dice_loss": 0.5298579110105339,
+        "metrics": {
+          "config": {
+            "num_classes": 4,
+            "ignore_index": 255,
+            "absent_class_policy": "exclude",
+            "class_names": [
+              "Galaxy center or core",
+              "Galaxy bar",
+              "Galaxy arms",
+              "Star"
+            ],
+            "aggregation": "count_based_confusion_matrix"
+          },
+          "effective_pixels": 14964812,
+          "batches": 1008,
+          "pixel_accuracy": 0.7600525151936423,
+          "macro_precision": 0.40343129911841347,
+          "macro_recall": 0.6819750080947479,
+          "macro_f1": 0.3612229804158819,
+          "macro_iou": 0.27702237216479525,
+          "macro_dice": 0.3612229804158819,
+          "per_class": {
+            "Galaxy center or core": {
+              "index": 0,
+              "support": 17293,
+              "predicted_support": 182653,
+              "tp": 11275,
+              "fp": 171378,
+              "fn": 6018,
+              "tn": 14776141,
+              "precision": 0.06172907097063832,
+              "recall": 0.651997918232811,
+              "f1": 0.11278045072169486,
+              "iou": 0.059760111516873285,
+              "dice": 0.11278045072169486,
+              "present_in_ground_truth": true
+            },
+            "Galaxy bar": {
+              "index": 1,
+              "support": 3654361,
+              "predicted_support": 1568629,
+              "tp": 1119071,
+              "fp": 449558,
+              "fn": 2535290,
+              "tn": 10860893,
+              "precision": 0.7134070580105302,
+              "recall": 0.3062289138921962,
+              "f1": 0.4285173818062068,
+              "iou": 0.2726835008195824,
+              "dice": 0.4285173818062068,
+              "present_in_ground_truth": true
+            },
+            "Galaxy arms": {
+              "index": 2,
+              "support": 11275263,
+              "predicted_support": 12539304,
+              "tp": 10228262,
+              "fp": 2311042,
+              "fn": 1047001,
+              "tn": 1378507,
+              "precision": 0.8156961502807493,
+              "recall": 0.9071417668927102,
+              "f1": 0.8589920614554949,
+              "iou": 0.7528361832006568,
+              "dice": 0.8589920614554949,
+              "present_in_ground_truth": true
+            },
+            "Star": {
+              "index": 3,
+              "support": 17895,
+              "predicted_support": 674226,
+              "tp": 15435,
+              "fp": 658791,
+              "fn": 2460,
+              "tn": 14288126,
+              "precision": 0.022892917211736124,
+              "recall": 0.8625314333612741,
+              "f1": 0.04460202768013107,
+              "iou": 0.022809693122068434,
+              "dice": 0.04460202768013107,
+              "present_in_ground_truth": true
+            }
+          },
+          "confusion_matrix": [
+            [
+              11275,
+              5926,
+              59,
+              33
+            ],
+            [
+              71243,
+              1119071,
+              2309017,
+              155030
+            ],
+            [
+              100045,
+              443228,
+              10228262,
+              503728
+            ],
+            [
+              90,
+              404,
+              1966,
+              15435
+            ]
+          ]
+        },
+        "samples": 2015,
+        "seconds": 489.86483573913574,
+        "lr": 6e-05
+      },
+      "val": {
+        "epoch": 2,
+        "split": "val",
+        "loss": 1.0475001252359815,
+        "ce_loss": 0.5678694382723835,
+        "dice_loss": 0.4796306910338225,
+        "metrics": {
+          "config": {
+            "num_classes": 4,
+            "ignore_index": 255,
+            "absent_class_policy": "exclude",
+            "class_names": [
+              "Galaxy center or core",
+              "Galaxy bar",
+              "Galaxy arms",
+              "Star"
+            ],
+            "aggregation": "count_based_confusion_matrix"
+          },
+          "effective_pixels": 3397652,
+          "batches": 216,
+          "pixel_accuracy": 0.77361689778706,
+          "macro_precision": 0.40514067207097687,
+          "macro_recall": 0.6327299077983553,
+          "macro_f1": 0.3485234992963747,
+          "macro_iou": 0.2704102477486409,
+          "macro_dice": 0.34852349929637466,
+          "per_class": {
+            "Galaxy center or core": {
+              "index": 0,
+              "support": 3603,
+              "predicted_support": 37985,
+              "tp": 1773,
+              "fp": 36212,
+              "fn": 1830,
+              "tn": 3357837,
+              "precision": 0.046676319599842045,
+              "recall": 0.492089925062448,
+              "f1": 0.08526498028277388,
+              "iou": 0.04453095566997363,
+              "dice": 0.08526498028277388,
+              "present_in_ground_truth": true
+            },
+            "Galaxy bar": {
+              "index": 1,
+              "support": 812660,
+              "predicted_support": 291840,
+              "tp": 213947,
+              "fp": 77893,
+              "fn": 598713,
+              "tn": 2507099,
+              "precision": 0.7330969024122806,
+              "recall": 0.2632675411611252,
+              "f1": 0.38740968764146677,
+              "iou": 0.24024061453950524,
+              "dice": 0.3874096876414667,
+              "present_in_ground_truth": true
+            },
+            "Galaxy arms": {
+              "index": 2,
+              "support": 2577979,
+              "predicted_support": 2958522,
+              "tp": 2409894,
+              "fp": 548628,
+              "fn": 168085,
+              "tn": 271045,
+              "precision": 0.814560108053954,
+              "recall": 0.9347997016267394,
+              "f1": 0.8705476617813309,
+              "iou": 0.7707697193795063,
+              "dice": 0.8705476617813308,
+              "present_in_ground_truth": true
+            },
+            "Star": {
+              "index": 3,
+              "support": 3410,
+              "predicted_support": 109305,
+              "tp": 2867,
+              "fp": 106438,
+              "fn": 543,
+              "tn": 3287804,
+              "precision": 0.02622935821783084,
+              "recall": 0.8407624633431086,
+              "f1": 0.05087166747992726,
+              "iou": 0.02609970140557862,
+              "dice": 0.05087166747992725,
+              "present_in_ground_truth": true
+            }
+          },
+          "confusion_matrix": [
+            [
+              1773,
+              1816,
+              3,
+              11
+            ],
+            [
+              12677,
+              213947,
+              548145,
+              37891
+            ],
+            [
+              23534,
+              76015,
+              2409894,
+              68536
+            ],
+            [
+              1,
+              62,
+              480,
+              2867
+            ]
+          ]
+        },
+        "macro_dice": 0.34852349929637466,
+        "samples": 432,
+        "seconds": 61.22290015220642,
+        "lr": 6e-05
+      },
+      "improved": false,
+      "best_val_macro_dice": 0.37815395462783
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "epoch": 3,
+        "split": "train",
+        "loss": 1.0105709812185604,
+        "ce_loss": 0.5321215935217831,
+        "dice_loss": 0.4784493872308849,
+        "metrics": {
+          "config": {
+            "num_classes": 4,
+            "ignore_index": 255,
+            "absent_class_policy": "exclude",
+            "class_names": [
+              "Galaxy center or core",
+              "Galaxy bar",
+              "Galaxy arms",
+              "Star"
+            ],
+            "aggregation": "count_based_confusion_matrix"
+          },
+          "effective_pixels": 14964812,
+          "batches": 1008,
+          "pixel_accuracy": 0.7838894334255586,
+          "macro_precision": 0.421084655263075,
+          "macro_recall": 0.7082928497206595,
+          "macro_f1": 0.39805969625582444,
+          "macro_iou": 0.3016087705023184,
+          "macro_dice": 0.39805969625582444,
+          "per_class": {
+            "Galaxy center or core": {
+              "index": 0,
+              "support": 17293,
+              "predicted_support": 120116,
+              "tp": 12211,
+              "fp": 107905,
+              "fn": 5082,
+              "tn": 14839614,
+              "precision": 0.10166006194012454,
+              "recall": 0.7061238651477476,
+              "f1": 0.17773217183736145,
+              "iou": 0.09753350692503075,
+              "dice": 0.17773217183736145,
+              "present_in_ground_truth": true
+            },
+            "Galaxy bar": {
+              "index": 1,
+              "support": 3654361,
+              "predicted_support": 1648881,
+              "tp": 1177033,
+              "fp": 471848,
+              "fn": 2477328,
+              "tn": 10838603,
+              "precision": 0.7138374449096084,
+              "recall": 0.3220899631973962,
+              "f1": 0.4438918684080417,
+              "iou": 0.2852577268868349,
+              "dice": 0.44389186840804173,
+              "present_in_ground_truth": true
+            },
+            "Galaxy arms": {
+              "index": 2,
+              "support": 11275263,
+              "predicted_support": 12901407,
+              "tp": 10525920,
+              "fp": 2375487,
+              "fn": 749343,
+              "tn": 1314062,
+              "precision": 0.8158738035316613,
+              "recall": 0.9335409737227416,
+              "f1": 0.8707501901626651,
+              "iou": 0.7710873028954454,
+              "dice": 0.8707501901626651,
+              "present_in_ground_truth": true
+            },
+            "Star": {
+              "index": 3,
+              "support": 17895,
+              "predicted_support": 294408,
+              "tp": 15594,
+              "fp": 278814,
+              "fn": 2301,
+              "tn": 14668103,
+              "precision": 0.05296731067090568,
+              "recall": 0.8714165968147527,
+              "f1": 0.09986455461522943,
+              "iou": 0.05255654530196253,
+              "dice": 0.09986455461522944,
+              "present_in_ground_truth": true
+            }
+          },
+          "confusion_matrix": [
+            [
+              12211,
+              4966,
+              94,
+              22
+            ],
+            [
+              33379,
+              1177033,
+              2373509,
+              70440
+            ],
+            [
+              74461,
+              466530,
+              10525920,
+              208352
+            ],
+            [
+              65,
+              352,
+              1884,
+              15594
+            ]
+          ]
+        },
+        "samples": 2015,
+        "seconds": 475.46644163131714,
+        "lr": 6e-05
+      },
+      "val": {
+        "epoch": 3,
+        "split": "val",
+        "loss": 0.9282877663219417,
+        "ce_loss": 0.4612075966541414,
+        "dice_loss": 0.46708016787414197,
+        "metrics": {
+          "config": {
+            "num_classes": 4,
+            "ignore_index": 255,
+            "absent_class_policy": "exclude",
+            "class_names": [
+              "Galaxy center or core",
+              "Galaxy bar",
+              "Galaxy arms",
+              "Star"
+            ],
+            "aggregation": "count_based_confusion_matrix"
+          },
+          "effective_pixels": 3397652,
+          "batches": 216,
+          "pixel_accuracy": 0.7929464230003543,
+          "macro_precision": 0.5001600641548722,
+          "macro_recall": 0.7070030867936326,
+          "macro_f1": 0.48420341442833836,
+          "macro_iou": 0.36244588089208957,
+          "macro_dice": 0.4842034144283384,
+          "per_class": {
+            "Galaxy center or core": {
+              "index": 0,
+              "support": 3603,
+              "predicted_support": 6342,
+              "tp": 2475,
+              "fp": 3867,
+              "fn": 1128,
+              "tn": 3390182,
+              "precision": 0.3902554399243141,
+              "recall": 0.6869275603663614,
+              "f1": 0.497737556561086,
+              "iou": 0.3313253012048193,
+              "dice": 0.497737556561086,
+              "present_in_ground_truth": true
+            },
+            "Galaxy bar": {
+              "index": 1,
+              "support": 812660,
+              "predicted_support": 312802,
+              "tp": 221279,
+              "fp": 91523,
+              "fn": 591381,
+              "tn": 2493469,
+              "precision": 0.7074091597879809,
+              "recall": 0.2722897644771491,
+              "f1": 0.39322340514384313,
+              "iou": 0.24472811366725541,
+              "dice": 0.39322340514384313,
+              "present_in_ground_truth": true
+            },
+            "Galaxy arms": {
+              "index": 2,
+              "support": 2577979,
+              "predicted_support": 3044966,
+              "tp": 2467293,
+              "fp": 577673,
+              "fn": 110686,
+              "tn": 242000,
+              "precision": 0.8102858948178732,
+              "recall": 0.9570648170524275,
+              "f1": 0.8775803426851942,
+              "iou": 0.7818647303314814,
+              "dice": 0.8775803426851944,
+              "present_in_ground_truth": true
+            },
+            "Star": {
+              "index": 3,
+              "support": 3410,
+              "predicted_support": 33542,
+              "tp": 3109,
+              "fp": 30433,
+              "fn": 301,
+              "tn": 3363809,
+              "precision": 0.09268976208932085,
+              "recall": 0.9117302052785924,
+              "f1": 0.16827235332323012,
+              "iou": 0.09186537836480217,
+              "dice": 0.16827235332323012,
+              "present_in_ground_truth": true
+            }
+          },
+          "confusion_matrix": [
+            [
+              2475,
+              1126,
+              0,
+              2
+            ],
+            [
+              3379,
+              221279,
+              577424,
+              10578
+            ],
+            [
+              488,
+              90345,
+              2467293,
+              19853
+            ],
+            [
+              0,
+              52,
+              249,
+              3109
+            ]
+          ]
+        },
+        "macro_dice": 0.4842034144283384,
+        "samples": 432,
+        "seconds": 55.00105023384094,
+        "lr": 6e-05
+      },
+      "improved": true,
+      "best_val_macro_dice": 0.4842034144283384
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "epoch": 4,
+        "split": "train",
+        "loss": 0.9340252581956073,
+        "ce_loss": 0.49755751091996137,
+        "dice_loss": 0.4364677466174805,
+        "metrics": {
+          "config": {
+            "num_classes": 4,
+            "ignore_index": 255,
+            "absent_class_policy": "exclude",
+            "class_names": [
+              "Galaxy center or core",
+              "Galaxy bar",
+              "Galaxy arms",
+              "Star"
+            ],
+            "aggregation": "count_based_confusion_matrix"
+          },
+          "effective_pixels": 14964812,
+          "batches": 1008,
+          "pixel_accuracy": 0.7898020369383859,
+          "macro_precision": 0.4666843851362893,
+          "macro_recall": 0.712468020269872,
+          "macro_f1": 0.47656001436618206,
+          "macro_iou": 0.35166149055246454,
+          "macro_dice": 0.47656001436618206,
+          "per_class": {
+            "Galaxy center or core": {
+              "index": 0,
+              "support": 17293,
+              "predicted_support": 51657,
+              "tp": 12368,
+              "fp": 39289,
+              "fn": 4925,
+              "tn": 14908230,
+              "precision": 0.23942544088894052,
+              "recall": 0.7152026831665992,
+              "f1": 0.35875271936185643,
+              "iou": 0.21858541585663285,
+              "dice": 0.35875271936185643,
+              "present_in_ground_truth": true
+            },
+            "Galaxy bar": {
+              "index": 1,
+              "support": 3654361,
+              "predicted_support": 1724728,
+              "tp": 1162013,
+              "fp": 562715,
+              "fn": 2492348,
+              "tn": 10747736,
+              "precision": 0.6737369602627197,
+              "recall": 0.3179798054981432,
+              "f1": 0.43204825203672964,
+              "iou": 0.2755494565428747,
+              "dice": 0.43204825203672964,
+              "present_in_ground_truth": true
+            },
+            "Galaxy arms": {
+              "index": 2,
+              "support": 11275263,
+              "predicted_support": 13077330,
+              "tp": 10629218,
+              "fp": 2448112,
+              "fn": 646045,
+              "tn": 1241437,
+              "precision": 0.8127972606028907,
+              "recall": 0.9427024451669109,
+              "f1": 0.8729434274206448,
+              "iou": 0.774533815479064,
+              "dice": 0.8729434274206447,
+              "present_in_ground_truth": true
+            },
+            "Star": {
+              "index": 3,
+              "support": 17895,
+              "predicted_support": 111097,
+              "tp": 15640,
+              "fp": 95457,
+              "fn": 2255,
+              "tn": 14851460,
+              "precision": 0.1407778787906064,
+              "recall": 0.8739871472478346,
+              "f1": 0.2424956586454974,
+              "iou": 0.13797727433128662,
+              "dice": 0.2424956586454974,
+              "present_in_ground_truth": true
+            }
+          },
+          "confusion_matrix": [
+            [
+              12368,
+              4822,
+              91,
+              12
+            ],
+            [
+              19891,
+              1162013,
+              2446050,
+              26407
+            ],
+            [
+              19352,
+              557655,
+              10629218,
+              69038
+            ],
+            [
+              46,
+              238,
+              1971,
+              15640
+            ]
+          ]
+        },
+        "samples": 2015,
+        "seconds": 1147.137938261032,
+        "lr": 6e-05
+      },
+      "val": {
+        "epoch": 4,
+        "split": "val",
+        "loss": 0.9549412407256939,
+        "ce_loss": 0.5444558288522616,
+        "dice_loss": 0.4104854138912978,
+        "metrics": {
+          "config": {
+            "num_classes": 4,
+            "ignore_index": 255,
+            "absent_class_policy": "exclude",
+            "class_names": [
+              "Galaxy center or core",
+              "Galaxy bar",
+              "Galaxy arms",
+              "Star"
+            ],
+            "aggregation": "count_based_confusion_matrix"
+          },
+          "effective_pixels": 3397652,
+          "batches": 216,
+          "pixel_accuracy": 0.808929519562333,
+          "macro_precision": 0.5747562511929781,
+          "macro_recall": 0.695552273285813,
+          "macro_f1": 0.5699057353833327,
+          "macro_iou": 0.42644096864202685,
+          "macro_dice": 0.5699057353833327,
+          "per_class": {
+            "Galaxy center or core": {
+              "index": 0,
+              "support": 3603,
+              "predicted_support": 4691,
+              "tp": 2175,
+              "fp": 2516,
+              "fn": 1428,
+              "tn": 3391533,
+              "precision": 0.46365380515881477,
+              "recall": 0.6036636136552873,
+              "f1": 0.5244755244755245,
+              "iou": 0.35545023696682465,
+              "dice": 0.5244755244755245,
+              "present_in_ground_truth": true
+            },
+            "Galaxy bar": {
+              "index": 1,
+              "support": 812660,
+              "predicted_support": 352226,
+              "tp": 260410,
+              "fp": 91816,
+              "fn": 552250,
+              "tn": 2493176,
+              "precision": 0.7393264551736669,
+              "recall": 0.3204415130558905,
+              "f1": 0.4470995445047842,
+              "iou": 0.2879125593161123,
+              "dice": 0.4470995445047842,
+              "present_in_ground_truth": true
+            },
+            "Galaxy arms": {
+              "index": 2,
+              "support": 2577979,
+              "predicted_support": 3029699,
+              "tp": 2482824,
+              "fp": 546875,
+              "fn": 95155,
+              "tn": 272798,
+              "precision": 0.8194952699921675,
+              "recall": 0.9630893036754761,
+              "f1": 0.8855087613803788,
+              "iou": 0.7945408009462203,
+              "dice": 0.8855087613803788,
+              "present_in_ground_truth": true
+            },
+            "Star": {
+              "index": 3,
+              "support": 3410,
+              "predicted_support": 11036,
+              "tp": 3052,
+              "fp": 7984,
+              "fn": 358,
+              "tn": 3386258,
+              "precision": 0.2765494744472635,
+              "recall": 0.8950146627565982,
+              "f1": 0.42253911117264303,
+              "iou": 0.26786027733895035,
+              "dice": 0.4225391111726429,
+              "present_in_ground_truth": true
+            }
+          },
+          "confusion_matrix": [
+            [
+              2175,
+              1426,
+              0,
+              2
+            ],
+            [
+              2412,
+              260410,
+              546569,
+              3269
+            ],
+            [
+              104,
+              90338,
+              2482824,
+              4713
+            ],
+            [
+              0,
+              52,
+              306,
+              3052
+            ]
+          ]
+        },
+        "macro_dice": 0.5699057353833327,
+        "samples": 432,
+        "seconds": 68.79365634918213,
+        "lr": 6e-05
+      },
+      "improved": true,
+      "best_val_macro_dice": 0.5699057353833327
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "epoch": 5,
+        "split": "train",
+        "loss": 0.9078946461304838,
+        "ce_loss": 0.5039198127189286,
+        "dice_loss": 0.40397483320449185,
+        "metrics": {
+          "config": {
+            "num_classes": 4,
+            "ignore_index": 255,
+            "absent_class_policy": "exclude",
+            "class_names": [
+              "Galaxy center or core",
+              "Galaxy bar",
+              "Galaxy arms",
+              "Star"
+            ],
+            "aggregation": "count_based_confusion_matrix"
+          },
+          "effective_pixels": 14964812,
+          "batches": 1008,
+          "pixel_accuracy": 0.7996189995570944,
+          "macro_precision": 0.5527384592454619,
+          "macro_recall": 0.7116455184392154,
+          "macro_f1": 0.5568893022266154,
+          "macro_iou": 0.4147681852765103,
+          "macro_dice": 0.5568893022266153,
+          "per_class": {
+            "Galaxy center or core": {
+              "index": 0,
+              "support": 17293,
+              "predicted_support": 29595,
+              "tp": 12280,
+              "fp": 17315,
+              "fn": 5013,
+              "tn": 14930204,
+              "precision": 0.4149349552289238,
+              "recall": 0.7101139189267334,
+              "f1": 0.5238013990786555,
+              "iou": 0.35483125288950534,
+              "dice": 0.5238013990786555,
+              "present_in_ground_truth": true
+            },
+            "Galaxy bar": {
+              "index": 1,
+              "support": 3654361,
+              "predicted_support": 1520053,
+              "tp": 1107887,
+              "fp": 412166,
+              "fn": 2546474,
+              "tn": 10898285,
+              "precision": 0.7288476125503519,
+              "recall": 0.30316846091560196,
+              "f1": 0.42821737881816185,
+              "iou": 0.27244058627915174,
+              "dice": 0.4282173788181618,
+              "present_in_ground_truth": true
+            },
+            "Galaxy arms": {
+              "index": 2,
+              "support": 11275263,
+              "predicted_support": 13354195,
+              "tp": 10830363,
+              "fp": 2523832,
+              "fn": 444900,
+              "tn": 1165717,
+              "precision": 0.8110083011368338,
+              "recall": 0.9605419403520787,
+              "f1": 0.8794641765969841,
+              "iou": 0.7848603839599626,
+              "dice": 0.879464176596984,
+              "present_in_ground_truth": true
+            },
+            "Star": {
+              "index": 3,
+              "support": 17895,
+              "predicted_support": 60969,
+              "tp": 15618,
+              "fp": 45351,
+              "fn": 2277,
+              "tn": 14901566,
+              "precision": 0.25616296806573835,
+              "recall": 0.8727577535624476,
+              "f1": 0.39607425441265975,
+              "iou": 0.2469405179774215,
+              "dice": 0.39607425441265975,
+              "present_in_ground_truth": true
+            }
+          },
+          "confusion_matrix": [
+            [
+              12280,
+              4886,
+              98,
+              29
+            ],
+            [
+              15526,
+              1107887,
+              2521673,
+              9275
+            ],
+            [
+              1765,
+              407088,
+              10830363,
+              36047
+            ],
+            [
+              24,
+              192,
+              2061,
+              15618
+            ]
+          ]
+        },
+        "samples": 2015,
+        "seconds": 600.0887720584869,
+        "lr": 6e-05
+      },
+      "val": {
+        "epoch": 5,
+        "split": "val",
+        "loss": 0.905971236113045,
+        "ce_loss": 0.5057820348862421,
+        "dice_loss": 0.4001892007611416,
+        "metrics": {
+          "config": {
+            "num_classes": 4,
+            "ignore_index": 255,
+            "absent_class_policy": "exclude",
+            "class_names": [
+              "Galaxy center or core",
+              "Galaxy bar",
+              "Galaxy arms",
+              "Star"
+            ],
+            "aggregation": "count_based_confusion_matrix"
+          },
+          "effective_pixels": 3397652,
+          "batches": 216,
+          "pixel_accuracy": 0.8077183890522043,
+          "macro_precision": 0.6285194269299587,
+          "macro_recall": 0.6755590720208461,
+          "macro_f1": 0.5872183223848646,
+          "macro_iou": 0.4425405229297616,
+          "macro_dice": 0.5872183223848647,
+          "per_class": {
+            "Galaxy center or core": {
+              "index": 0,
+              "support": 3603,
+              "predicted_support": 3958,
+              "tp": 2038,
+              "fp": 1920,
+              "fn": 1565,
+              "tn": 3392129,
+              "precision": 0.5149065184436584,
+              "recall": 0.5656397446572301,
+              "f1": 0.5390821319931226,
+              "iou": 0.3690023537932283,
+              "dice": 0.5390821319931226,
+              "present_in_ground_truth": true
+            },
+            "Galaxy bar": {
+              "index": 1,
+              "support": 812660,
+              "predicted_support": 259333,
+              "tp": 211415,
+              "fp": 47918,
+              "fn": 601245,
+              "tn": 2537074,
+              "precision": 0.8152259835809558,
+              "recall": 0.26015184702089433,
+              "f1": 0.39443354574143674,
+              "iou": 0.24566628475280566,
+              "dice": 0.39443354574143674,
+              "present_in_ground_truth": true
+            },
+            "Galaxy arms": {
+              "index": 2,
+              "support": 2577979,
+              "predicted_support": 3126222,
+              "tp": 2527838,
+              "fp": 598384,
+              "fn": 50141,
+              "tn": 221289,
+              "precision": 0.8085919681967564,
+              "recall": 0.980550268252767,
+              "f1": 0.8863074775941451,
+              "iou": 0.7958278068344203,
+              "dice": 0.8863074775941451,
+              "present_in_ground_truth": true
+            },
+            "Star": {
+              "index": 3,
+              "support": 3410,
+              "predicted_support": 8139,
+              "tp": 3055,
+              "fp": 5084,
+              "fn": 355,
+              "tn": 3389158,
+              "precision": 0.37535323749846417,
+              "recall": 0.8958944281524927,
+              "f1": 0.5290501342107541,
+              "iou": 0.35966564633859194,
+              "dice": 0.5290501342107542,
+              "present_in_ground_truth": true
+            }
+          },
+          "confusion_matrix": [
+            [
+              2038,
+              1562,
+              3,
+              0
+            ],
+            [
+              1845,
+              211415,
+              598083,
+              1317
+            ],
+            [
+              75,
+              46299,
+              2527838,
+              3767
+            ],
+            [
+              0,
+              57,
+              298,
+              3055
+            ]
+          ]
+        },
+        "macro_dice": 0.5872183223848647,
+        "samples": 432,
+        "seconds": 69.96777009963989,
+        "lr": 6e-05
+      },
+      "improved": true,
+      "best_val_macro_dice": 0.5872183223848647
+    }
+  ],
+  "elapsed_seconds": 3532.1077320575714,
+  "peak_gpu_mem_mb": 183.25244140625,
+  "test_split_accessed": false,
+  "class_weights_enabled": true,
+  "class_weights": [
+    1.0348117735499913,
+    0.25,
+    0.25,
+    1.0
+  ],
+  "class_weights_provenance": {
+    "counts": [
+      17293,
+      3654361,
+      11275263,
+      17895
+    ],
+    "effective_pixels": 14964812,
+    "weights": [
+      1.0348117735499913,
+      0.25,
+      0.25,
+      1.0
+    ],
+    "num_classes": 4,
+    "ignore_index": 255,
+    "source": "training_split_only"
+  },
+  "interrupted": false,
+  "resumed": false
+}

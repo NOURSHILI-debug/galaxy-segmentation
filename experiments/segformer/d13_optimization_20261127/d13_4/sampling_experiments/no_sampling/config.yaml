@@ -1,0 +1,28 @@
+# D13.4 Sampling Experiment - No Sampling (Uniform)
+# Reference experiment: uniform sampling from training data
+loss_type: "ce_dice"
+num_classes: 4
+ignore_index: 255
+ce_weight: 1.0
+dice_weight: 1.0
+dice_smooth: 1e-6
+class_weights: [1.0348117735499913, 0.25, 0.25, 1.0]
+dice_present_only: true
+all_invalid_loss: "error"
+
+# Sampling
+sampling:
+  enable: false
+  strategy: "uniform"
+
+# Training hyperparameters
+seed: 42
+batch_size: 2
+learning_rate: 6e-5
+weight_decay: 0.01
+epochs: 5
+gradient_clip: 1.0
+amp: false
+
+# Data
+input_strategy: "five_channel_adapter"

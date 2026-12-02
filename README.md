@@ -522,3 +522,36 @@ To be completed with measured evidence. Anticipated areas to report: class imbal
 
 ---
 
+
+## 18. D12 Comparative Analysis (2026-11-26)
+
+D12 produced an evidence-based comparative analysis of D8, D9A, D9.1, D10, and D11 without retraining, rerunning D10, or modifying checkpoints/splits.
+
+- **Artifacts:** `experiments/segformer/d12_comparative_analysis_20261126/` (`D12_REPORT.md`, comparison JSONs, `limitations.md`, figures, reproducible scripts).
+- **Validation (best macro Dice):** D8 0.390861 (2 ep, unweighted) -> D9A 0.564972 (5 ep, weighted, interrupted/resumed) -> D9.1 0.587218 (5 ep, weighted, uninterrupted confirmation).
+- **Official D10 test (authoritative, separate):** macro Dice 0.606334, macro IoU 0.462152, pixel accuracy 0.831347, 432 samples. Per-class Dice: Core 0.512678, Bar 0.431649, Arms 0.901585, Star 0.579425.
+- **Caveats:** single seed/split, no multi-seed/CV, D9A shuffle-generator restore limitation, low core/star support, bar-arm confusion, no calibration, no real external unseen FITS demo, not production-ready.
+
+
+## 19. GALAXY LAB (D12.5)
+
+A local interactive web app for real 5-band FITS galaxy segmentation using the frozen D9.1 SegFormer-B0 checkpoint.
+
+### Launch (Windows PowerShell)
+
+Terminal 1 — backend:
+```powershell
+cd C:\Users\souro\Desktop\galaxy-segmentation
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Terminal 2 — frontend:
+```powershell
+cd C:\Users\souro\Desktop\galaxy-segmentation\frontend
+npm install
+npm run dev
+```
+
+URLs: Frontend `http://localhost:5173` | Backend `http://127.0.0.1:8000` | API docs `http://127.0.0.1:8000/docs`
+
+See `docs/GALAXY_LAB_GUIDE.md` and `docs/GALAXY_LAB_ARCHITECTURE.md`. D12.5 artifacts: `experiments/segformer/d12_5_galaxy_lab_20261126/`.

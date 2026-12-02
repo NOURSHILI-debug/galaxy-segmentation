@@ -1,0 +1,23 @@
+# D13.2 Focal + Dice Experiment
+# Loss: multiclass focal loss + weighted Dice
+loss_type: "focal_dice"
+num_classes: 4
+ignore_index: 255
+ce_weight: 1.0
+dice_weight: 1.0
+dice_smooth: 1e-6
+focal_gamma: 2.0
+focal_alpha: null  # no per-class alpha by default; can be set e.g. [1.0, 2.0, 1.5, 1.0]
+class_weights: null  # Dice receives its own weights; CE component has no additional weighting
+dice_present_only: true
+all_invalid_loss: "error"
+focal_weight: 1.0  # fixed coefficient for focal term in combined loss
+
+# Training hyperparameters (fixed across all experiments)
+seed: 42
+batch_size: 2
+learning_rate: 6e-5
+weight_decay: 0.01
+epochs: 5
+gradient_clip: 1.0
+amp: false

@@ -1,0 +1,27 @@
+# D13.2 Combined Loss Experiment
+# Loss: 0.5*CE + 0.5*Dice + 1.0*Focal with per-component weight control
+# Class weights applied exactly once per intended component to avoid double weighting
+loss_type: "combined"
+num_classes: 4
+ignore_index: 255
+ce_weight: 1.0
+dice_weight: 1.0
+dice_smooth: 1e-6
+focal_gamma: 2.0
+focal_alpha: null  # no per-class alpha; focal term uses alpha=1 implicitly
+class_weights: [1.0348117735499913, 0.25, 0.25, 1.0]  # applied once: CE gets weights, Dice gets weights via present_only, Focal gets no extra weighting
+dice_present_only: true
+all_invalid_loss: "error"
+# Fixed coefficients (not from config; hardcoded in combined_segmentation_loss)
+#   ce_coefficient: 0.5
+#   dice_coefficient: 0.5
+#   focal_coefficient: 1.0
+
+# Training hyperparameters (fixed across all experiments)
+seed: 42
+batch_size: 2
+learning_rate: 6e-5
+weight_decay: 0.01
+epochs: 5
+gradient_clip: 1.0
+amp: false
