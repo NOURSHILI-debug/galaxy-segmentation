@@ -40,6 +40,126 @@ def _augmentation_worker_init(seed: int, worker_id: int) -> None:
     torch.manual_seed(worker_seed)
 
 
+def compute_training_sample_weights(
+    dataset: GalaxySegmentationDataset,
+    *,
+    strategy: str = "uniform",
+    bar_presence_strength: float = 1.0,
+    per_class_sample_weights: Mapping[int, float] | list[float] | tuple[float, ...] | None = None,
+) -> dict[str, Any]:
+    """Compute training-only image-level sampling weights.
+
+    This function explicitly requires a train split and reads only the masks
+    referenced by that training dataset. It never reads validation/test masks.
+    Presence and pixel-frequency statistics are reported separately.
+    """
+    if not isinstance(dataset, GalaxySegmentationDataset):
+        raise TypeError("dataset must be GalaxySegmentationDataset.")
+    if dataset.split != "train":
+        raise ValueError("Sampling weights may only be computed from the training split.")
+    strategy = str(strategy).strip().lower()
+    if strategy not in {"uniform", "bar_presence", "weighted"}:
+        raise ValueError(f"unsupported sampling strategy {strategy!r}.")
+    if not isinstance(bar_presence_strength, (int, float)):
+        raise TypeError("bar_presence_strength must be numeric.")
+    strength = float(bar_presence_strength)
+    if not np.isfinite(strength) or strength < 0.0:
+        raise ValueError("bar_presence_strength must be finite and nonnegative.")
+    if strength > 10.0:
+        raise ValueError("bar_presence_strength must not exceed 10.0.")
+
+    presence_counts = np.zeros(4, dtype=np.int64)
+    pixel_counts = np.zeros(4, dtype=np.int64)
+    presence_flags: list[list[bool]] = []
+
+    for row in dataset.rows:
+        mask_path = dataset._resolve_row_path(row["mask_path"])
+        decoded = load_mask_fits(mask_path, sample_id=row["sample_id"])
+        mask = decoded["mask"]
+        if mask.dtype != torch.int64:
+            mask = mask.to(torch.int64)
+        effective = mask[mask != 255]
+        present = [False, False, False, False]
+        for c in range(4):
+            count = int(torch.count_nonzero(effective == c).item())
+            pixel_counts[c] += count
+            present[c] = count > 0
+            if present[c]:
+                presence_counts[c] += 1
+        presence_flags.append(present)
+
+    n_samples = len(presence_flags)
+    if n_samples == 0:
+        raise ValueError("Training dataset is empty; cannot compute sampling weights.")
+
+    if strategy == "uniform":
+        weights = [1.0] * n_samples
+        effective_class_weights = [1.0] * 4
+    elif strategy == "bar_presence":
+        effective_class_weights = [1.0] * 4
+        weights = [
+            1.0 + strength if present[1] else 1.0
+            for present in presence_flags
+        ]
+    else:
+        if per_class_sample_weights is None:
+            fractions = presence_counts.astype(np.float64) / float(n_samples)
+            effective_class_weights = [
+                float(np.clip(1.0 / np.sqrt(max(float(fraction), 1e-12)), 0.25, 4.0))
+                for fraction in fractions
+            ]
+        elif isinstance(per_class_sample_weights, Mapping):
+            effective_class_weights = []
+            for c in range(4):
+                if c not in per_class_sample_weights:
+                    raise ValueError(f"per_class_sample_weights missing class {c}.")
+                value = float(per_class_sample_weights[c])
+                if not np.isfinite(value) or value < 0.0:
+                    raise ValueError("per_class_sample_weights must contain finite nonnegative values.")
+                effective_class_weights.append(value)
+        else:
+            if len(per_class_sample_weights) != 4:
+                raise ValueError("per_class_sample_weights must contain exactly 4 values.")
+            effective_class_weights = []
+            for value in per_class_sample_weights:
+                value = float(value)
+                if not np.isfinite(value) or value < 0.0:
+                    raise ValueError("per_class_sample_weights must contain finite nonnegative values.")
+                effective_class_weights.append(value)
+        weights = [
+            1.0 + sum(
+                effective_class_weights[c] for c, present in enumerate(flags) if present
+            )
+            for flags in presence_flags
+        ]
+
+    weight_tensor = torch.as_tensor(weights, dtype=torch.float64)
+    if not bool(torch.isfinite(weight_tensor).all()):
+        raise ValueError("Computed sampling weights contain non-finite values.")
+    if bool((weight_tensor < 0).any()):
+        raise ValueError("Computed sampling weights contain negative values.")
+    if float(weight_tensor.sum().item()) <= 0.0:
+        raise ValueError("Computed sampling weights have zero total.")
+
+    bar_count = int(presence_counts[1])
+    return {
+        "strategy": strategy,
+        "seed": int(dataset.augmentation_seed),
+        "bar_presence_strength": strength if strategy == "bar_presence" else None,
+        "per_class_sample_weights": effective_class_weights,
+        "weights": [float(w) for w in weights],
+        "normalization": "image_weight = 1 + sum(per-class weights for present classes)",
+        "training_only": True,
+        "split": "train",
+        "n_samples": n_samples,
+        "image_presence_counts": presence_counts.tolist(),
+        "image_presence_fractions": (presence_counts.astype(np.float64) / float(n_samples)).tolist(),
+        "pixel_counts": pixel_counts.tolist(),
+        "bar_present_samples": bar_count,
+        "bar_present_fraction": bar_count / float(n_samples),
+    }
+
+
 def _coerce_positive_int(name: str, value: int) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
         raise TypeError(f"{name} must be an integer; received {type(value).__name__}.")
