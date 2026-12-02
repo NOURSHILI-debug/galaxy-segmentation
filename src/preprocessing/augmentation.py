@@ -382,6 +382,49 @@ class DualPadToSize:
 # Pipeline builder
 # ===================================================================
 
+STRATEGIES = ("no_aug", "hflip", "vflip", "rotate90", "combined")
+
+
+def build_strategy_config(strategy: str) -> Dict[str, Any]:
+    """Convert a named strategy to a split-explicit augmentation config.
+
+    Only training receives stochastic spatial transforms. Validation and test
+    always use empty deterministic sections.
+    """
+    if not isinstance(strategy, str):
+        raise ValueError(f"augmentation strategy must be a string; got {type(strategy).__name__}.")
+    strategy = strategy.strip().lower()
+    if strategy not in STRATEGIES:
+        raise ValueError(f"unsupported augmentation strategy {strategy!r}; expected one of {STRATEGIES}.")
+
+    train: Dict[str, Any] = {
+        "horizontal_flip": strategy in {"hflip", "combined"},
+        "horizontal_flip_p": 0.5,
+        "vertical_flip": strategy in {"vflip", "combined"},
+        "vertical_flip_p": 0.5,
+        "random_rotate90": strategy in {"rotate90", "combined"},
+        "random_rotate90_p": 0.5,
+        "photometric_jitter": False,
+        "pad": False,
+    }
+    if strategy == "no_aug":
+        train = {
+            "horizontal_flip": False,
+            "vertical_flip": False,
+            "random_rotate90": False,
+            "photometric_jitter": False,
+            "pad": False,
+        }
+    empty_split = {
+        "horizontal_flip": False,
+        "vertical_flip": False,
+        "random_rotate90": False,
+        "photometric_jitter": False,
+        "pad": False,
+    }
+    return {"seed": 42, "train": train, "val": dict(empty_split), "test": dict(empty_split)}
+
+
 def build_augmentation_pipeline(
     config: Union[str, Path, Dict[str, Any]],
     split: str = "train",

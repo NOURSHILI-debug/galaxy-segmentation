@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/pages/about.tsx","./src/pages/modelinformation.tsx","./src/pages/newanalysis.tsx","./src/pages/overview.tsx","./src/pages/resultsexplorer.tsx","./src/services/api.ts","./src/types/index.ts","./src/utils/constants.ts"],"version":"5.8.3"}
