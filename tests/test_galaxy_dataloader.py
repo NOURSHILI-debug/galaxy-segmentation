@@ -12,8 +12,13 @@ import numpy as np
 import torch
 from astropy.io import fits
 from torch.utils.data import DataLoader
+from torch.utils.data import WeightedRandomSampler
 
-from src.data.dataloader import build_dataloader, build_dataloaders
+from src.data.dataloader import (
+    build_dataloader,
+    build_dataloaders,
+    compute_training_sample_weights,
+)
 from src.data.dataset_index import MANIFEST_COLUMNS
 from src.data.segmentation_dataset import GalaxySegmentationDataset, collate_galaxy_batch
 from src.models.segformer import SegFormerForSegmentation
@@ -88,6 +93,92 @@ class _TempRepo(unittest.TestCase):
 
 
 class TestDataLoaderIntegration(_TempRepo):
+    def test_uniform_is_default_and_val_test_are_sequential_unweighted(self):
+        rows = self.make_rows(6)
+        self.write_splits(rows, train=4, val=1, test=1)
+        train = build_dataloader("train", repo_root=self.root)
+        val = build_dataloader(
+            "val", repo_root=self.root, sampling_strategy="bar_presence",
+            bar_presence_strength=5.0,
+        )
+        test = build_dataloader(
+            "test", repo_root=self.root, sampling_strategy="weighted",
+            per_class_sample_weights=[1.0, 4.0, 1.0, 1.0],
+        )
+        self.assertIsInstance(train.sampler, torch.utils.data.RandomSampler)
+        self.assertEqual(train.sampling_metadata["strategy"], "uniform")
+        self.assertIsInstance(val.sampler, torch.utils.data.SequentialSampler)
+        self.assertIsInstance(test.sampler, torch.utils.data.SequentialSampler)
+
+    def test_bar_presence_increases_bar_selection_probability(self):
+        rows = self.make_rows(10)
+        self.write_splits(rows, train=8, val=1, test=1)
+        train_ds = GalaxySegmentationDataset(
+            "train", repo_root=self.root, validate_paths=True,
+        )
+        metadata = compute_training_sample_weights(
+            train_ds,
+            strategy="bar_presence",
+            bar_presence_strength=4.0,
+        )
+        self.assertTrue(metadata["training_only"])
+        self.assertEqual(metadata["split"], "train")
+        self.assertGreater(metadata["bar_present_fraction"], 0.0)
+        self.assertTrue(all(w >= 1.0 for w in metadata["weights"]))
+        self.assertTrue(max(metadata["weights"]) > 1.0)
+        self.assertEqual(len(metadata["pixel_counts"]), 4)
+        self.assertEqual(len(metadata["image_presence_counts"]), 4)
+
+        loader = build_dataloader(
+            "train",
+            repo_root=self.root,
+            batch_size=1,
+            shuffle=True,
+            sampling_strategy="bar_presence",
+            sampling_seed=123,
+            bar_presence_strength=4.0,
+        )
+        self.assertIsInstance(loader.sampler, WeightedRandomSampler)
+        ids = [batch["sample_id"][0] for batch in loader]
+        self.assertEqual(len(ids), 8)
+        self.assertEqual(sorted(ids), sorted([row["sample_id"] for row in rows[:8]]))
+
+    def test_weighted_sampling_uses_training_only_statistics(self):
+        rows = self.make_rows(8)
+        self.write_splits(rows, train=6, val=1, test=1)
+        train_ds = GalaxySegmentationDataset("train", repo_root=self.root)
+        metadata = compute_training_sample_weights(
+            train_ds,
+            strategy="weighted",
+            per_class_sample_weights=[1.0, 3.0, 1.0, 1.0],
+        )
+        weights = torch.tensor(metadata["weights"], dtype=torch.float64)
+        self.assertTrue(torch.isfinite(weights).all())
+        self.assertTrue((weights >= 0).all())
+        self.assertGreater(float(weights.sum()), 0.0)
+        self.assertEqual(metadata["n_samples"], 6)
+        self.assertTrue(metadata["training_only"])
+
+    def test_sampling_fixed_seed_is_reproducible_and_epochs_differ(self):
+        rows = self.make_rows(12)
+        self.write_splits(rows, train=10, val=1, test=1)
+        loader1 = build_dataloader(
+            "train", repo_root=self.root, batch_size=2, shuffle=True,
+            sampling_strategy="bar_presence", sampling_seed=2026,
+            bar_presence_strength=2.0,
+        )
+        loader2 = build_dataloader(
+            "train", repo_root=self.root, batch_size=2, shuffle=True,
+            sampling_strategy="bar_presence", sampling_seed=2026,
+            bar_presence_strength=2.0,
+        )
+        epoch1 = [sid for batch in loader1 for sid in batch["sample_id"]]
+        epoch1_again = [sid for batch in loader2 for sid in batch["sample_id"]]
+        epoch1_second_pass = [sid for batch in loader1 for sid in batch["sample_id"]]
+        self.assertEqual(epoch1, epoch1_again)
+        self.assertEqual(sorted(epoch1), sorted([row["sample_id"] for row in rows[:10]]))
+        self.assertNotEqual(epoch1, epoch1_second_pass)
+
     def test_augmented_train_and_unaugmented_val_test(self):
         rows = self.make_rows(6)
         self.write_splits(rows, train=4, val=1, test=1)
@@ -205,6 +296,61 @@ class TestDataLoaderIntegration(_TempRepo):
 
 
 class TestSegFormerCompatibility(_TempRepo):
+    def test_uniform_bar_and_weighted_sampling_smoke_steps(self):
+        rows = self.make_rows(4)
+        self.write_splits(rows, train=2, val=1, test=1)
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+        adapter = torch.nn.Conv2d(5, 3, kernel_size=1, bias=True)
+        model = SegFormerForSegmentation(
+            pretrained=False,
+            encoder_trainable=True,
+            in_channels=5,
+            input_adapter=adapter,
+        ).to(device)
+        from src.training.losses import build_loss
+
+        loss_fn = build_loss({
+            "num_classes": 4,
+            "ignore_index": 255,
+            "loss_type": "ce_dice",
+            "ce_weight": 1.0,
+            "dice_weight": 1.0,
+            "all_invalid_loss": "error",
+        })
+
+        cases = (
+            ("uniform", {}),
+            ("bar_presence", {"bar_presence_strength": 2.0}),
+            ("weighted", {"per_class_sample_weights": [1.0, 3.0, 1.0, 1.0]}),
+        )
+        for strategy, extra in cases:
+            with self.subTest(strategy=strategy):
+                loader = build_dataloader(
+                    "train",
+                    repo_root=self.root,
+                    batch_size=1,
+                    shuffle=True,
+                    num_workers=0,
+                    seed=42,
+                    sampling_strategy=strategy,
+                    sampling_seed=42,
+                    augmentation_strategy="combined",
+                    **extra,
+                )
+                batch = next(iter(loader))
+                batch["image"] = batch["image"].to(device)
+                batch["mask"] = batch["mask"].to(device)
+                batch["valid_mask"] = batch["valid_mask"].to(device)
+                optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)
+                optimizer.zero_grad(set_to_none=True)
+                logits = model(batch["image"])
+                result = loss_fn(logits, batch["mask"], batch["valid_mask"])
+                result.total.backward()
+                optimizer.step()
+                self.assertTrue(torch.isfinite(result.total))
+                self.assertTrue(torch.isfinite(logits).all())
+
     def test_training_smoke_step_baseline_and_augmented(self):
         rows = self.make_rows(4)
         self.write_splits(rows, train=2, val=1, test=1)

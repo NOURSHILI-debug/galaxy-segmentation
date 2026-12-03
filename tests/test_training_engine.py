@@ -82,6 +82,27 @@ class TestConfigValidation(unittest.TestCase):
             cfg = validate_training_config(base_config(td))
             self.assertEqual(cfg["seed"], 42)
             self.assertEqual(cfg["augmentation"], "no_aug")
+            self.assertEqual(cfg["sampling"]["strategy"], "uniform")
+
+    def test_supported_sampling_strategies(self):
+        with tempfile.TemporaryDirectory() as td:
+            for strategy in ("uniform", "bar_presence", "weighted"):
+                cfg = base_config(td)
+                cfg["sampling"] = {
+                    "strategy": strategy,
+                    "strength": 2.0,
+                    "seed": 42,
+                    "per_class_weights": [1.0, 3.0, 1.0, 1.0],
+                }
+                normalized = validate_training_config(cfg)
+                self.assertEqual(normalized["sampling"]["strategy"], strategy)
+
+    def test_invalid_sampling_config(self):
+        with tempfile.TemporaryDirectory() as td:
+            cfg = base_config(td)
+            cfg["sampling"] = {"strategy": "unknown"}
+            with self.assertRaises(TrainingConfigError):
+                validate_training_config(cfg)
 
     def test_supported_augmentation_strategies(self):
         with tempfile.TemporaryDirectory() as td:

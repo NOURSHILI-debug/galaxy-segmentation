@@ -28,6 +28,7 @@ def main():
     # Exact D9 ExpA configuration
     cfg['seed'] = 42
     cfg['augmentation'] = 'no_aug'
+    cfg['sampling'] = {'strategy': 'uniform', 'strength': 1.0, 'seed': 42, 'per_class_weights': None}
     cfg['epochs'] = 5
     cfg['batch_size'] = 2
     cfg['eval_batch_size'] = 2
@@ -66,8 +67,8 @@ def main():
     preproc = PreprocessingConfig()
 
     # Train/val only - test split never accessed
-    train_loader = build_dataloader('train', batch_size=cfg['batch_size'], shuffle=True, num_workers=0, pin_memory=False, seed=cfg['seed'], preprocessing_config=preproc, band_indices=None, augmentation_strategy=cfg['augmentation'], augmentation_seed=cfg['seed'])
-    val_loader = build_dataloader('val', batch_size=cfg['eval_batch_size'], shuffle=False, num_workers=0, pin_memory=False, seed=cfg['seed'], preprocessing_config=preproc, band_indices=None, augmentation_strategy=cfg['augmentation'], augmentation_seed=cfg['seed'])
+    train_loader = build_dataloader('train', batch_size=cfg['batch_size'], shuffle=True, num_workers=0, pin_memory=False, seed=cfg['seed'], preprocessing_config=preproc, band_indices=None, augmentation_strategy=cfg['augmentation'], augmentation_seed=cfg['seed'], sampling_strategy=cfg['sampling']['strategy'], sampling_seed=cfg['sampling']['seed'], bar_presence_strength=cfg['sampling']['strength'], per_class_sample_weights=cfg['sampling']['per_class_weights'])
+    val_loader = build_dataloader('val', batch_size=cfg['eval_batch_size'], shuffle=False, num_workers=0, pin_memory=False, seed=cfg['seed'], preprocessing_config=preproc, band_indices=None, augmentation_strategy=cfg['augmentation'], augmentation_seed=cfg['seed'], sampling_strategy='uniform')
     full_train_loader = build_dataloader('train', batch_size=4, shuffle=False, num_workers=0, seed=42, preprocessing_config=preproc, band_indices=None)
     cw = compute_training_class_weights(full_train_loader, num_classes=4, ignore_index=255, device='cpu')
     assert all(abs(a-b)<1e-9 for a,b in zip(cw['weights'],WEIGHTS)), (cw['weights'], WEIGHTS)

@@ -9,6 +9,11 @@
 
 seed: 42
 augmentation: no_aug
+sampling:
+  strategy: uniform
+  strength: 1.0
+  seed: 42
+  per_class_weights: null
 epochs: 2
 batch_size: 2
 eval_batch_size: 2

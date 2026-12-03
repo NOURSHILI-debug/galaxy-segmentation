@@ -149,6 +149,7 @@ def compute_training_sample_weights(
         "per_class_sample_weights": effective_class_weights,
         "weights": [float(w) for w in weights],
         "normalization": "image_weight = 1 + sum(per-class weights for present classes)",
+        "epoch_sampling": "WeightedRandomSampler without replacement: every training sample is selected once per epoch, in a weight-biased order.",
         "training_only": True,
         "split": "train",
         "n_samples": n_samples,
@@ -185,6 +186,10 @@ def build_dataloader(
     dataset_kwargs: Mapping[str, Any] | None = None,
     augmentation_strategy: str = "no_aug",
     augmentation_seed: int | None = None,
+    sampling_strategy: str = "uniform",
+    sampling_seed: int | None = None,
+    bar_presence_strength: float = 1.0,
+    per_class_sample_weights: Mapping[int, float] | list[float] | tuple[float, ...] | None = None,
 ) -> DataLoader:
     """Build a DataLoader for one frozen split.
 
@@ -219,6 +224,13 @@ def build_dataloader(
     root = Path(repo_root).resolve() if repo_root is not None else repo_root_default()
     extra = dict(dataset_kwargs or {})
     augmentation_seed_value = seed if augmentation_seed is None else augmentation_seed
+    sampling_seed_value = seed if sampling_seed is None else sampling_seed
+    sampling_strategy = str(sampling_strategy).strip().lower()
+    if sampling_strategy not in {"uniform", "bar_presence", "weighted"}:
+        raise ValueError(
+            f"unsupported sampling strategy {sampling_strategy!r}; "
+            "expected uniform, bar_presence, or weighted."
+        )
 
     dataset = GalaxySegmentationDataset(
         split=split,
@@ -250,7 +262,36 @@ def build_dataloader(
         kwargs["worker_init_fn"] = partial(_augmentation_worker_init, seed)
     if num_workers > 0:
         kwargs["persistent_workers"] = False
-    return DataLoader(**kwargs)
+
+    sampling_metadata: dict[str, Any] = {
+        "strategy": "uniform",
+        "training_only": True,
+        "split": split,
+    }
+    if split == "train" and sampling_strategy != "uniform":
+        weights_metadata = compute_training_sample_weights(
+            dataset,
+            strategy=sampling_strategy,
+            bar_presence_strength=bar_presence_strength,
+            per_class_sample_weights=per_class_sample_weights,
+        )
+        sampler_generator = torch.Generator()
+        sampler_generator.manual_seed(sampling_seed_value)
+        kwargs["sampler"] = WeightedRandomSampler(
+            weights=weights_metadata["weights"],
+            num_samples=len(dataset),
+            replacement=False,
+            generator=sampler_generator,
+        )
+        kwargs.pop("shuffle", None)
+        sampling_metadata = weights_metadata
+        sampling_metadata["seed"] = sampling_seed_value
+    elif split == "train":
+        sampling_metadata["seed"] = sampling_seed_value
+
+    loader = DataLoader(**kwargs)
+    loader.sampling_metadata = sampling_metadata
+    return loader
 
 
 def build_dataloaders(
@@ -267,6 +308,10 @@ def build_dataloaders(
     dataset_kwargs: Mapping[str, Any] | None = None,
     augmentation_strategy: str = "no_aug",
     augmentation_seed: int | None = None,
+    sampling_strategy: str = "uniform",
+    sampling_seed: int | None = None,
+    bar_presence_strength: float = 1.0,
+    per_class_sample_weights: Mapping[int, float] | list[float] | tuple[float, ...] | None = None,
 ) -> dict[str, DataLoader]:
     """Build train/val/test DataLoaders from frozen D4 splits."""
     eval_batch = batch_size if eval_batch_size is None else eval_batch_size
@@ -281,6 +326,10 @@ def build_dataloaders(
         "dataset_kwargs": dataset_kwargs,
         "augmentation_strategy": augmentation_strategy,
         "augmentation_seed": seed if augmentation_seed is None else augmentation_seed,
+        "sampling_strategy": sampling_strategy,
+        "sampling_seed": seed if sampling_seed is None else sampling_seed,
+        "bar_presence_strength": bar_presence_strength,
+        "per_class_sample_weights": per_class_sample_weights,
     }
     return {
         "train": build_dataloader("train", batch_size=batch_size, shuffle=True, **common),

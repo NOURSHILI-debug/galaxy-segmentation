@@ -1,0 +1,20 @@
+{
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "total_vram_gb": 4.0,
+  "torch": "2.14.1+cu126",
+  "cuda_build": "12.6",
+  "batch_shape": [
+    1,
+    5,
+    208,
+    208
+  ],
+  "logits_shape": [
+    1,
+    4,
+    208,
+    208
+  ],
+  "forward_finite": true
+}

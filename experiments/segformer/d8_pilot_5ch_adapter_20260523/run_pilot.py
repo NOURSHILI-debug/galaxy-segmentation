@@ -35,8 +35,8 @@ def main():
 
     preproc = PreprocessingConfig()
     # train/val only - DO NOT instantiate test
-    train_loader = build_dataloader('train', batch_size=cfg['batch_size'], shuffle=True, num_workers=0, pin_memory=False, seed=cfg['seed'], preprocessing_config=preproc, band_indices=None, augmentation_strategy='no_aug', augmentation_seed=cfg['seed'])
-    val_loader = build_dataloader('val', batch_size=cfg['eval_batch_size'], shuffle=False, num_workers=0, pin_memory=False, seed=cfg['seed'], preprocessing_config=preproc, band_indices=None, augmentation_strategy='no_aug', augmentation_seed=cfg['seed'])
+    train_loader = build_dataloader('train', batch_size=cfg['batch_size'], shuffle=True, num_workers=0, pin_memory=False, seed=cfg['seed'], preprocessing_config=preproc, band_indices=None, augmentation_strategy='no_aug', augmentation_seed=cfg['seed'], sampling_strategy='uniform', sampling_seed=cfg['seed'])
+    val_loader = build_dataloader('val', batch_size=cfg['eval_batch_size'], shuffle=False, num_workers=0, pin_memory=False, seed=cfg['seed'], preprocessing_config=preproc, band_indices=None, augmentation_strategy='no_aug', augmentation_seed=cfg['seed'], sampling_strategy='uniform')
 
     # training-only class weights provenance (not enabling weighted loss by default)
     cw = compute_training_class_weights(train_loader, num_classes=4, ignore_index=255, device='cpu')

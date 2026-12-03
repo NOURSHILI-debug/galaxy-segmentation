@@ -1,0 +1,73 @@
+seed: 42
+epochs: 1
+batch_size: 2
+eval_batch_size: 2
+lr: 6.0e-05
+weight_decay: 0.01
+grad_clip_norm: 1.0
+amp: false
+patience: 1
+min_delta: 0.0
+log_interval: 10
+device: cuda
+checkpoint_dir: C:\Users\souro\Desktop\galaxy-segmentation\experiments\segformer\d13_5d_sampling\bar_presence\checkpoints
+augmentation: no_aug
+sampling:
+  strategy: bar_presence
+  strength: 2.0
+  seed: 42
+  per_class_weights: null
+model:
+  name: segformer_b0
+  encoder_checkpoint: nvidia/mit-b0
+  pretrained: true
+  num_classes: 4
+  ignore_index: 255
+  input_strategy: five_channel_adapter
+  band_indices: null
+  adapter_spec:
+    type: FiveToThreeConvAdapter
+    in_channels: 5
+    out_channels: 3
+    kernel_size: 1
+    bias: true
+    init: kaiming_uniform_weight_uniform_bias
+    trainable: true
+optimizer:
+  name: adamw
+scheduler:
+  name: reduce_on_plateau
+  mode: max
+  factor: 0.5
+  patience: 2
+  min_lr: 1.0e-07
+loss:
+  num_classes: 4
+  ignore_index: 255
+  loss_type: ce_dice
+  ce_weight: 1.0
+  dice_weight: 1.0
+  dice_smooth: 1.0e-06
+  class_weights:
+  - 1.0348117735499913
+  - 0.25
+  - 0.25
+  - 1.0
+  present_only: true
+  all_invalid_loss: error
+metrics:
+  num_classes: 4
+  ignore_index: 255
+  absent_class_policy: exclude
+  class_names:
+  - Galaxy center or core
+  - Galaxy bar
+  - Galaxy arms
+  - Star
+data:
+  splits:
+    train: dataset/metadata/train.csv
+    val: dataset/metadata/val.csv
+    test: dataset/metadata/test.csv
+  num_workers: 0
+  pin_memory: false

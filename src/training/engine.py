@@ -100,6 +100,38 @@ def validate_training_config(config: Mapping[str, Any]) -> dict[str, Any]:
     )
     cfg["augmentation"] = augmentation
 
+    sampling = cfg.get("sampling", "uniform")
+    if isinstance(sampling, dict):
+        sampling_cfg = dict(sampling)
+    else:
+        sampling_cfg = {"strategy": sampling}
+    sampling_strategy = str(sampling_cfg.get("strategy", "uniform")).strip().lower()
+    _require(
+        sampling_strategy in {"uniform", "bar_presence", "weighted"},
+        "sampling strategy must be uniform, bar_presence, or weighted",
+    )
+    sampling_cfg["strategy"] = sampling_strategy
+    sampling_cfg["strength"] = float(sampling_cfg.get("strength", 1.0))
+    _require(
+        math.isfinite(sampling_cfg["strength"]) and 0.0 <= sampling_cfg["strength"] <= 10.0,
+        "sampling.strength must be finite and in [0,10]",
+    )
+    sampling_cfg["seed"] = int(sampling_cfg.get("seed", cfg["seed"]))
+    _require(sampling_cfg["seed"] >= 0, "sampling.seed must be >= 0")
+    per_class = sampling_cfg.get("per_class_weights")
+    if per_class is not None:
+        _require(
+            isinstance(per_class, (list, tuple)) and len(per_class) == 4,
+            "sampling.per_class_weights must contain exactly 4 values",
+        )
+        per_class = [float(value) for value in per_class]
+        _require(
+            all(math.isfinite(value) and value >= 0.0 for value in per_class),
+            "sampling.per_class_weights must be finite and nonnegative",
+        )
+        sampling_cfg["per_class_weights"] = per_class
+    cfg["sampling"] = sampling_cfg
+
     # Input strategy must be explicit; unresolved is allowed only as explicit unresolved.
     model_cfg = dict(cfg.get("model", {}))
     strategy = model_cfg.get("input_strategy")
@@ -352,6 +384,7 @@ class TrainingEngine:
         total_dice = 0.0
         n = 0
         t0 = time.time()
+        ordered_sample_ids: list[str] = []
 
         for step, batch in enumerate(self.train_loader):
             batch = self._batch_to_device(batch)
@@ -359,6 +392,8 @@ class TrainingEngine:
             target = batch["mask"]
             valid = batch.get("valid_mask")
             sample_ids = batch.get("sample_id", batch.get("sample_ids"))
+            if isinstance(sample_ids, (list, tuple)):
+                ordered_sample_ids.extend(str(sample_id) for sample_id in sample_ids)
 
             self.optimizer.zero_grad(set_to_none=True)
             with _autocast_context(self.device, bool(self.config["amp"] and self.device.type == "cuda")):
@@ -399,6 +434,7 @@ class TrainingEngine:
             "samples": n,
             "seconds": dt,
             "lr": float(self.optimizer.param_groups[0]["lr"]),
+            "ordered_sample_ids": ordered_sample_ids,
         }
 
     @torch.no_grad()
@@ -501,6 +537,12 @@ class TrainingEngine:
                 f.write(json.dumps(row) + "\n")
             if self.early_stopping.should_stop:
                 break
-        summary = {"best_val_macro_dice": self.best_val_macro_dice, "best_epoch": self.best_epoch, "epochs_ran": len(self.history), "history": self.history}
+        summary = {
+            "best_val_macro_dice": self.best_val_macro_dice,
+            "best_epoch": self.best_epoch,
+            "epochs_ran": len(self.history),
+            "history": self.history,
+            "sampling": getattr(self.train_loader, "sampling_metadata", {"strategy": "uniform", "training_only": True}),
+        }
         (self.checkpoint_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
         return summary
