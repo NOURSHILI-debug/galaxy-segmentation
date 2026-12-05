@@ -46,7 +46,11 @@ def load_inference_model(checkpoint_path: str | Path, device: str | torch.device
     cfg = ckpt.get("config")
     if not isinstance(cfg, dict):
         raise ValueError("Checkpoint missing config dict.")
-    model = build_model_from_config(cfg)
+    model_cfg = cfg.get("model")
+    if not isinstance(model_cfg, dict):
+        raise ValueError("Checkpoint config missing model dict.")
+    inference_cfg = {**cfg, "model": {**model_cfg, "pretrained": False}}
+    model = build_model_from_config(inference_cfg)
     load_checkpoint(ckpt_path, model=model, map_location=device, strict=True)
     model = model.to(device)
     model.eval()

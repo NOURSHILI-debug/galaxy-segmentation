@@ -74,7 +74,15 @@ def test_path_traversal_rejected():
     assert r.status_code in (400, 404)
 
 @pytest.mark.skipif(not DEFAULT_CHECKPOINT.exists(), reason='checkpoint missing')
-def test_analysis_cpu_end_to_end(tmp_path):
+def test_analysis_cpu_end_to_end(tmp_path, monkeypatch):
+    from transformers import SegformerConfig, SegformerModel
+
+    def fail_hub_lookup(*args, **kwargs):
+        raise AssertionError("inference must not download the encoder from Hugging Face")
+
+    monkeypatch.setattr(SegformerModel, "from_pretrained", fail_hub_lookup)
+    monkeypatch.setattr(SegformerConfig, "from_pretrained", fail_hub_lookup)
+
     p = make_synth_fits(tmp_path/'synth.fits')
     with p.open('rb') as f:
         r = client.post('/api/analysis', files={'file': ('synth.fits', f, 'application/fits')}, data={'device':'cpu'})

@@ -41,7 +41,7 @@ from typing import Optional
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from transformers import SegformerModel
+from transformers import SegformerConfig, SegformerModel
 
 
 class SegFormerForSegmentation(nn.Module):
@@ -118,7 +118,10 @@ class SegFormerForSegmentation(nn.Module):
         if pretrained:
             self.encoder = SegformerModel.from_pretrained(encoder_checkpoint)
         else:
-            config = SegformerModel.config_class.from_pretrained(encoder_checkpoint)
+            # SegformerConfig defaults to the B0 architecture used by this
+            # project and avoids a Hub request when building from a saved
+            # checkpoint whose state dict will supply the learned weights.
+            config = SegformerConfig()
             self.encoder = SegformerModel(config)
 
         # Encoder output channels per stage (MiT-B0): [32, 64, 160, 256].

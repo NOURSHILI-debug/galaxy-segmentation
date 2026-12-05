@@ -123,4 +123,4 @@ After clipping: `[1.0348, 0.25, 0.25, 1.0]`
 3. **Test effective-number weighting**: theoretically grounded for long-tailed distributions
 4. **Document weight provenance**: always compute from training split only; never use validation or test counts
 5. **Avoid double weighting**: the documented policy of applying weights exactly once per component is critical
-6. **Combine weight strategies with loss modulation**: e.g., bar-focused weights + focal loss alpha, rather than weights alone
+6. **Combine weight strategies with loss modulation**: e.g., bar-focused weights + focal loss alpha, rather than weights alone<>

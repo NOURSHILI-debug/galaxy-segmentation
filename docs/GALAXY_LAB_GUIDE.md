@@ -40,6 +40,7 @@ URLs:
 - No arbitrary checkpoint upload or filesystem path exposure.
 - Uploaded/analyzed files are stored locally under `backend/app/storage/analyses/`.
 - Test split is never used as app test fixture.
+- Inference builds the B0 architecture locally and restores all learned weights from the checkpoint, so running segmentation does not need to download the encoder from Hugging Face.
 
 ## D12.6 Visualization Fix
 - Fixed frontend NPY parsing bug (int64 prediction.npy was misread as int32, causing vertical stripe artifacts). Backend prediction/PNG were correct.
